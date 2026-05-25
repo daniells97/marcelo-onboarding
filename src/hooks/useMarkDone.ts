@@ -8,7 +8,7 @@ const BASE_URL = import.meta.env.VITE_N8N_BASE_URL as string;
 const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
 export function useMarkDone(stepKey: StepKey) {
-  const { steps, setStep } = useOnboardingStore();
+  const { steps, setStep, form } = useOnboardingStore();
   const toast = useToast();
   const navigate = useNavigate();
   const { locationId } = useParams<{ locationId: string }>();
@@ -48,7 +48,13 @@ export function useMarkDone(stepKey: StepKey) {
         const res = await fetch(`${BASE_URL}/onboarding-process`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ trigger: 'verificar_calendario', locationId: loc }),
+          body: JSON.stringify({
+            trigger: 'verificar_calendario',
+            locationId: loc,
+            nombre_empresa: form.empresa,
+            email: form.email,
+            telefono: form.telefono,
+          }),
         });
         const text = await res.text();
         const cleanText = text.trim().replace(/^=/, '');
