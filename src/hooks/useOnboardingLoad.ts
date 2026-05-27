@@ -23,7 +23,7 @@ export function useOnboardingLoad() {
     setForm({
       empresa:       data.nombre_empresa    ?? '',
       rubro:         data.sector            ?? '',
-      produto:       data.produto           ?? '',
+      produto:       data.producto           ?? '',
       publico:       data.publico           ?? '',
       tono:          data.tono              || 'cercano',
       primary:       data.color_primario    || '#0F1A2E',
