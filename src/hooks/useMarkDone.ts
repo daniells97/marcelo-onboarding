@@ -7,6 +7,13 @@ import type { StepKey } from '../types/onboarding';
 const BASE_URL = import.meta.env.VITE_N8N_BASE_URL as string;
 const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
+/** Devuelve '' si el valor es una expresión n8n sin resolver (ej. "={{ $json.pagina }}"). */
+function resolveN8nField(value: string | undefined): string {
+  if (!value) return '';
+  if (value.startsWith('=') || value.includes('$json') || value.includes('{{')) return '';
+  return value;
+}
+
 export function useMarkDone(stepKey: StepKey) {
   const { steps, setStep, form } = useOnboardingStore();
   const toast = useToast();
@@ -128,7 +135,11 @@ export function useMarkDone(stepKey: StepKey) {
         if (data.status === 'ok') {
           await sendValidador('si');
           setStep(stepKey, true);
-          setRedesData({ pagina: data.pagina ?? '', logo: data.logo ?? '', red: data.red ?? '' });
+          setRedesData({
+            pagina: resolveN8nField(data.pagina),
+            logo:   resolveN8nField(data.logo),
+            red:    resolveN8nField(data.red),
+          });
           setShowRedesModal(true);
         } else {
           toast({ title: 'No se detectaron redes conectadas. Verifica la integración en tu CRM.' });
