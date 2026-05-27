@@ -1,4 +1,4 @@
-export const RUBROS = [
+﻿export const RUBROS = [
   { id:'inmobiliaria', label:'Inmobiliaria',      desc:'Venta o alquiler de propiedades', emoji:'▦' },
   { id:'seguros',      label:'Seguros',           desc:'Corretaje, pólizas, asesoría',    emoji:'◈' },
   { id:'consultoria',  label:'Consultoría',       desc:'B2B, estrategia, coaching',       emoji:'◎' },
@@ -26,7 +26,7 @@ export const WIZARD_STEPS = [
 ];
 
 export const STEP_FIELDS: Record<string, string[]> = {
-  identidad:  ['empresa','rubro','produto','publico'],
+  identidad:  ['empresa','rubro','producto','publico'],
   propuesta:  ['problema','resultado','diferenciador','objecion','cta'],
   voz:        ['tono','primary','secondary'],
   contacto:   ['telefono','email','web'],

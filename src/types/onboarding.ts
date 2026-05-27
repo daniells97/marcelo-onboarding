@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+﻿import type { ComponentType } from 'react';
 
 export type StepKey = 'form' | 'gmail' | 'whatsapp' | 'redes' | 'dominio';
 
@@ -13,7 +13,7 @@ export interface StepsState {
 export interface FormData {
   empresa: string;
   rubro: string;
-  produto: string;
+  producto: string;
   publico: string;
   tono: string;
   problema: string;
@@ -67,7 +67,7 @@ export interface OnboardingLoadResponse {
   nombre_empresa?: string;
   nombre_contacto?: string;
   sector?: string;
-  produto?: string;
+  producto?: string;
   producto?: string;
   publico?: string;
   problema?: string;

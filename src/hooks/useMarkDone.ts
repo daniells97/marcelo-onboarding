@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useOnboardingStore } from '../store/onboardingStore';
 import { useToast } from '../components/ui/Toast';
@@ -95,7 +95,7 @@ export function useMarkDone(stepKey: StepKey) {
             locationId: loc,
             nombre_empresa: form.empresa,
             sector: form.rubro,
-            producto: form.produto,
+            producto: form.producto,
             publico: form.publico,
             problema: form.problema,
             resultado: form.resultado,

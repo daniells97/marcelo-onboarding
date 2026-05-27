@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { TONOS } from '../../constants/rubros';
 import { StepHeader } from './StepHeader';
 import { Btn } from '../ui/Btn';
@@ -7,7 +7,7 @@ import { IconCheck, IconEdit, IconArrowLeft } from '../ui/icons';
 interface DraftValues {
   empresa: string;
   rubro: string;
-  produto: string;
+  producto: string;
   publico: string;
   problema: string;
   resultado: string;
@@ -47,7 +47,7 @@ export function ReviewScreen({ draft, onBack, onSubmit, onEdit }: ReviewScreenPr
       idx: 0, title: 'Identidad del negocio', items: [
         ['Empresa', draft.empresa],
         ['Rubro', draft.rubro],
-        ['Producto/servicio', draft.produto],
+        ['Producto/servicio', draft.producto],
         ['Público objetivo', draft.publico],
       ] as [string, string, string?][],
     },

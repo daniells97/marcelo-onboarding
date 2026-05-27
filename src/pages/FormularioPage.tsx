@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useOnboardingStore } from '../store/onboardingStore';
 import { useToast } from '../components/ui/Toast';
@@ -29,7 +29,7 @@ const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 interface Draft {
   empresa: string;
   rubro: string;
-  produto: string;
+  producto: string;
   publico: string;
   tono: string;
   primary: string;
@@ -65,7 +65,7 @@ const EMPTY_DRAFT: Draft = {
   tono: 'cercano',
   empresa: '',
   rubro: '',
-  produto: '',
+  producto: '',
   publico: '',
   problema: '',
   resultado: '',
@@ -125,7 +125,7 @@ export default function FormularioPage() {
           ...prev,
           empresa:       (data.nombre_empresa    ?? prev.empresa    ?? '') as string,
           rubro:         (data.sector            ?? prev.rubro      ?? '') as string,
-          produto:       (data.produto           ?? prev.produto    ?? '') as string,
+          producto:       (data.producto           ?? prev.producto    ?? '') as string,
           publico:       (data.publico           ?? prev.publico    ?? '') as string,
           problema:      (data.problema          ?? prev.problema   ?? '') as string,
           resultado:     (data.resultado         ?? prev.resultado  ?? '') as string,
@@ -203,7 +203,7 @@ export default function FormularioPage() {
         locationId: loc,
         nombre_empresa: draft.empresa,
         sector: draft.rubro,
-        produto: draft.produto,
+        producto: draft.producto,
         publico: draft.publico,
         tono: draft.tono,
         color_primario: draft.primary,
@@ -229,7 +229,7 @@ export default function FormularioPage() {
     setForm({
       empresa: draft.empresa,
       rubro: draft.rubro,
-      produto: draft.produto,
+      producto: draft.producto,
       publico: draft.publico,
       tono: draft.tono,
       primary: draft.primary,
@@ -264,7 +264,7 @@ export default function FormularioPage() {
         locationId: loc,
         nombre_empresa:   draft.empresa,
         sector:           draft.rubro,
-        produto:           draft.produto,
+        producto:           draft.producto,
         publico:          draft.publico,
         tono:             draft.tono,
         color_primario:   draft.primary,
@@ -353,7 +353,7 @@ export default function FormularioPage() {
                           error={touched.rubro && errors.rubro}
                         />
                       </div>
-                      <FloatingTextarea full label="Producto o servicio principal" value={draft.produto} onChange={v => update('produto', v)} onBlur={() => blur('produto')} error={touched.produto && errors.produto} touched={touched.produto} required rows={3} />
+                      <FloatingTextarea full label="Producto o servicio principal" value={draft.producto} onChange={v => update('producto', v)} onBlur={() => blur('producto')} error={touched.producto && errors.producto} touched={touched.producto} required rows={3} />
                       <FloatingTextarea full label="Público objetivo" value={draft.publico} onChange={v => update('publico', v)} onBlur={() => blur('publico')} error={touched.publico && errors.publico} touched={touched.publico} required rows={3} />
                     </div>
                   )}

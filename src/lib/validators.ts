@@ -1,8 +1,8 @@
-import { z } from 'zod';
+﻿import { z } from 'zod';
 
 export function validate(k: string, v: unknown): string | null {
   const s = (v ?? '').toString().trim();
-  const REQ = ['empresa','rubro','produto','publico','tono','telefono','email','resultado','cta'];
+  const REQ = ['empresa','rubro','producto','publico','tono','telefono','email','resultado','cta'];
   if (REQ.includes(k) && !s) return 'Este campo es obligatorio';
   if (k === 'email' && s && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return 'Formato de correo inválido';
   if (k === 'telefono' && s && s.replace(/\D/g,'').length < 7) return 'Número demasiado corto';
@@ -13,7 +13,7 @@ export function validate(k: string, v: unknown): string | null {
 export const formSchema = z.object({
   empresa:       z.string().min(1, 'Este campo es obligatorio'),
   rubro:         z.string().min(1, 'Este campo es obligatorio'),
-  produto:       z.string().min(1, 'Este campo es obligatorio'),
+  producto:       z.string().min(1, 'Este campo es obligatorio'),
   publico:       z.string().min(1, 'Este campo es obligatorio'),
   problema:      z.string().optional().default(''),
   resultado:     z.string().min(1, 'Este campo es obligatorio'),

@@ -1,11 +1,11 @@
-import { create } from 'zustand';
+﻿import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { OnboardingState, StepKey, FormData } from '../types/onboarding';
 
 const INITIAL_FORM: FormData = {
   empresa: 'Inmobiliaria Horizonte',
   rubro: 'Bienes raíces residenciales',
-  produto: 'Venta y alquiler de propiedades residenciales premium en Medellín y el Valle de Aburrá.',
+  producto: 'Venta y alquiler de propiedades residenciales premium en Medellín y el Valle de Aburrá.',
   publico: 'Familias jóvenes y profesionales entre 30 y 50 años.',
   tono: 'cercano',
   primary: '#0F1A2E',

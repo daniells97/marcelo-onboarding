@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { n8nClient } from '../lib/n8nClient';
 import { useOnboardingStore } from '../store/onboardingStore';
@@ -23,7 +23,7 @@ export function useOnboardingLoad() {
     setForm({
       empresa:       data.nombre_empresa    ?? '',
       rubro:         data.sector            ?? '',
-      produto:       data.producto           ?? '',
+      producto:       data.producto           ?? '',
       publico:       data.publico           ?? '',
       tono:          data.tono              || 'cercano',
       primary:       data.color_primario    || '#0F1A2E',
