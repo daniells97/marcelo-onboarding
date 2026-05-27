@@ -19,7 +19,7 @@ export function useMarkDone(stepKey: StepKey) {
   const [showGmailModal, setShowGmailModal] = useState(false);
   const [proveedor, setProveedor] = useState('Google Meet');
   const [showRedesModal, setShowRedesModal] = useState(false);
-  const [redesData, setRedesData] = useState({ pagina: '', logo: '' });
+  const [redesData, setRedesData] = useState({ pagina: '', logo: '', red: '' });
 
   const status = steps[stepKey];
 
@@ -117,7 +117,7 @@ export function useMarkDone(stepKey: StepKey) {
         const text = await res.text();
         const cleanText = text.trim().replace(/^=/, '');
         console.log('REDES RAW:', cleanText);
-        let data: { status: string; pagina?: string; logo?: string };
+        let data: { status: string; red?: string; pagina?: string; logo?: string };
         try {
           data = JSON.parse(cleanText);
         } catch {
@@ -128,7 +128,7 @@ export function useMarkDone(stepKey: StepKey) {
         if (data.status === 'ok') {
           await sendValidador('si');
           setStep(stepKey, true);
-          setRedesData({ pagina: data.pagina ?? '', logo: data.logo ?? '' });
+          setRedesData({ pagina: data.pagina ?? '', logo: data.logo ?? '', red: data.red ?? '' });
           setShowRedesModal(true);
         } else {
           toast({ title: 'No se detectaron redes conectadas. Verifica la integración en tu CRM.' });

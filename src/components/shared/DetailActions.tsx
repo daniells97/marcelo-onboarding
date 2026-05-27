@@ -13,6 +13,8 @@ interface DetailActionsProps {
 
 export function DetailActions({ stepKey }: DetailActionsProps) {
   const email = useOnboardingStore(s => s.form.email);
+  const instagram = useOnboardingStore(s => s.form.instagram);
+  const facebook = useOnboardingStore(s => s.form.facebook);
   const steps = useOnboardingStore(s => s.steps);
   const completed = steps[stepKey] === true;
 
@@ -45,6 +47,9 @@ export function DetailActions({ stepKey }: DetailActionsProps) {
         <RedesSuccessModal
           pagina={redesData.pagina}
           logo={redesData.logo}
+          red={redesData.red}
+          instagram={instagram}
+          facebook={facebook}
           onClose={() => setShowRedesModal(false)}
           onNavigateWhatsapp={navigateWhatsapp}
         />
