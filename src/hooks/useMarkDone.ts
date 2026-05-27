@@ -90,7 +90,29 @@ export function useMarkDone(stepKey: StepKey) {
         const res = await fetch(`${BASE_URL}/onboarding-process`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ trigger: 'verificar_redes', locationId: loc }),
+          body: JSON.stringify({
+            trigger: 'verificar_redes',
+            locationId: loc,
+            nombre_empresa: form.empresa,
+            sector: form.rubro,
+            producto: form.produto,
+            publico: form.publico,
+            problema: form.problema,
+            resultado: form.resultado,
+            diferenciador: form.diferenciador,
+            objecion: form.objecion,
+            cta: form.cta,
+            tono: form.tono,
+            color_primario: form.primary,
+            color_secundario: form.secondary,
+            logo: form.logoName,
+            telefono: form.telefono,
+            email: form.email,
+            sitio_web: form.web,
+            instagram: form.instagram,
+            facebook: form.facebook,
+            whatsapp: form.whats,
+          }),
         });
         const text = await res.text();
         const cleanText = text.trim().replace(/^=/, '');
