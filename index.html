@@ -140,6 +140,9 @@
 <script type="text/babel" data-presets="env,react">
 const { useState, useEffect, useMemo, useRef, createContext, useContext } = React;
 
+// TODO: set the real WhatsApp support link before going live
+const SUPPORT_URL = 'https://wa.me/CAMBIAR';
+
 // ---------- Icons (minimal, hand-crafted strokes, 1.5) ----------
 const I = ({ d, size=18, stroke=1.5, fill='none' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">{d}</svg>
@@ -161,6 +164,8 @@ const IconX = (p) => <I {...p} d={<><line x1="6" y1="6" x2="18" y2="18"/><line x
 const IconClock = (p) => <I {...p} d={<><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></>} />;
 const IconUpload = (p) => <I {...p} d={<><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="8 8 12 4 16 8"/><line x1="12" y1="4" x2="12" y2="16"/></>} />;
 const IconSpark = (p) => <I {...p} d={<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>} />;
+const IconPause = (p) => <I {...p} d={<><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></>} />;
+const IconAlertCircle = (p) => <I {...p} d={<><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16.2" r=".6" fill="currentColor" stroke="none"/></>} />;
 
 // ---------- Router (hash-based) ----------
 const RouterCtx = createContext(null);
@@ -314,6 +319,37 @@ function StatusIcon({ status, size=20 }) {
   if (status === true) return <span className="w-5 h-5 rounded-full bg-ok text-white grid place-items-center"><IconCheck size={12} stroke={3}/></span>;
   if (status === 'error') return <span className="w-5 h-5 rounded-full bg-warn text-white grid place-items-center"><IconAlert size={12} stroke={2.5}/></span>;
   return <span className="w-5 h-5 rounded-full border-2 hairline-strong grid place-items-center bg-white" />;
+}
+
+// ---------- Account blocked ----------
+const ACCOUNT_BLOCKED_TITLES = {
+  cuenta_inactiva:      'Tu cuenta está pausada',
+  sin_autorizacion:     'Tu cuenta no está habilitada',
+  cuenta_no_encontrada: 'No encontramos tu cuenta',
+};
+
+function AccountBlocked({ estado, mensaje }) {
+  const isPaused = estado === 'cuenta_inactiva';
+  const title = ACCOUNT_BLOCKED_TITLES[estado] || 'No pudimos cargar tu cuenta';
+  return (
+    <div className="min-h-screen w-full bg-navy-900 flex items-center justify-center p-6">
+      <Card className="w-full max-w-md p-10 text-center">
+        <div className={`mx-auto w-14 h-14 rounded-full grid place-items-center mb-6 ${isPaused ? 'bg-warnbg text-warn' : 'bg-paper-50 text-ink-500'}`}>
+          {isPaused ? <IconPause size={24} stroke={1.5} /> : <IconAlertCircle size={24} stroke={1.5} />}
+        </div>
+        <h1 className="font-serif text-2xl text-navy-900">{title}</h1>
+        <p className="mt-3 text-sm text-ink-500 leading-relaxed">{mensaje}</p>
+        <div className="mt-8 flex flex-col gap-3">
+          <Btn kind="gold" size="md" as="a" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
+            Hablar con soporte
+          </Btn>
+          <Btn kind="ghost" size="sm" onClick={() => window.location.reload()}>
+            Reintentar
+          </Btn>
+        </div>
+      </Card>
+    </div>
+  );
 }
 
 // ---------- Header ----------
@@ -739,23 +775,38 @@ function DetailActions({ stepKey }) {
   const [proveedor, setProveedor] = useState('Google Meet');
   const [showRedesModal, setShowRedesModal] = useState(false);
   const [redesData, setRedesData] = useState({ pagina: '', logo: '' });
+  const [saveError, setSaveError] = useState(false);
 
   const loc = new URLSearchParams(window.location.search).get('loc') || 'BrAkzvwuSYdO3sDC9DL3';
 
   const sendValidador = async (valor) => {
-    await fetch('https://n8n.dimetrics.com.co/webhook/onboarding-save', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        locationId: loc,
-        validador_paso: stepKey,
-        validador_valor: valor,
-      }),
-    }).catch(e => console.error('Error guardando validador:', e));
+    setSaveError(false);
+    try {
+      const res = await fetch('https://n8n.dimetrics.com.co/webhook/onboarding-save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          locationId: loc,
+          validador_paso: stepKey,
+          validador_valor: valor,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data && data.ok === false) {
+        setSaveError(true);
+        return false;
+      }
+      return true;
+    } catch (e) {
+      console.error('Error guardando validador:', e);
+      setSaveError(true);
+      return false;
+    }
   };
 
   const markUndone = async () => {
-  await sendValidador('no');
+  const ok = await sendValidador('no');
+  if (!ok) return;
   setStep(stepKey, false);
   toast({ title: 'Paso marcado como pendiente' });
 };
@@ -782,7 +833,8 @@ console.log('RESPUESTA RAW:', cleanText);
       }
       if (data.status === 'ok') {
         setProveedor(data.proveedor || 'Google Meet');
-        await sendValidador('si');
+        const ok = await sendValidador('si');
+        if (!ok) return;
         setStep(stepKey, true);
         setShowModal(true);
       } else {
@@ -816,7 +868,8 @@ console.log('RESPUESTA RAW:', cleanText);
         return;
       }
       if (data.status === 'ok') {
-        await sendValidador('si');
+        const ok = await sendValidador('si');
+        if (!ok) return;
         setStep(stepKey, true);
         setRedesData({ pagina: data.pagina, logo: data.logo });
         setShowRedesModal(true);
@@ -832,7 +885,8 @@ console.log('RESPUESTA RAW:', cleanText);
     return;
   }
 
-  await sendValidador('si');
+  const ok = await sendValidador('si');
+  if (!ok) return;
   setStep(stepKey, true);
   toast({ kind: 'ok', title: 'Paso marcado como completado' });
   setTimeout(() => navigate('home'), 900);
@@ -993,15 +1047,22 @@ console.log('RESPUESTA RAW:', cleanText);
         <div className="text-xs text-ink-500 max-w-md">
           <span className="text-ink-700 font-medium">¿Problemas?</span> Escríbenos por WhatsApp al <span className="font-mono text-navy-900">+57 310 482 9105</span> y te ayudamos a configurarlo en vivo.
         </div>
-        <div className="flex gap-2">
-          {completed && <Btn kind="outline" onClick={markUndone}>Marcar como pendiente</Btn>}
-          {!completed && (
-            <Btn kind="gold" size="lg" onClick={markDone} disabled={verificando}
-              icon={verificando ? <span className="inline-block w-4 h-4 rounded-full border-2 border-navy-900/30 border-t-navy-900 animate-spin"/> : <IconCheck size={16} stroke={2.5}/>}
-            >
-              {verificando ? 'Verificando conexión…' : (stepKey === 'gmail' || stepKey === 'redes') ? 'Verificar y completar' : 'Marcar como completado'}
-            </Btn>
+        <div className="flex flex-col items-end gap-2">
+          {saveError && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-warn fade-in">
+              <IconAlert size={12} stroke={2.5}/> No se pudo guardar el cambio. Intenta de nuevo.
+            </span>
           )}
+          <div className="flex gap-2">
+            {completed && <Btn kind="outline" onClick={markUndone}>Marcar como pendiente</Btn>}
+            {!completed && (
+              <Btn kind="gold" size="lg" onClick={markDone} disabled={verificando}
+                icon={verificando ? <span className="inline-block w-4 h-4 rounded-full border-2 border-navy-900/30 border-t-navy-900 animate-spin"/> : <IconCheck size={16} stroke={2.5}/>}
+              >
+                {verificando ? 'Verificando conexión…' : (stepKey === 'gmail' || stepKey === 'redes') ? 'Verificar y completar' : 'Marcar como completado'}
+              </Btn>
+            )}
+          </div>
         </div>
       </div>
     </>
@@ -1659,6 +1720,8 @@ function FormularioPage() {
   });
   const [fadingOut, setFadingOut] = useState(false);
   const [saveState, setSaveState] = useState('idle'); // 'idle' | 'saving' | 'saved' | 'error'
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   useEffect(() => {
     if (!locationId) return;
@@ -1768,7 +1831,14 @@ function FormularioPage() {
       whatsapp: draft.whats,
     }),
   })
-  .then(() => { setSaveState('saved'); setTimeout(() => setSaveState('idle'), 700); })
+  .then(r => r.json().catch(() => ({})))
+  .then(data => {
+    if (data && data.ok === false) {
+      setSaveState('error'); setTimeout(() => setSaveState('idle'), 1800);
+      return;
+    }
+    setSaveState('saved'); setTimeout(() => setSaveState('idle'), 700);
+  })
   .catch(err => { console.error('Error guardando:', err); setSaveState('error'); setTimeout(() => setSaveState('idle'), 1800); });
 
   setDir(1); setStepIdx(i => i+1);
@@ -1776,8 +1846,8 @@ function FormularioPage() {
   const back = () => { if (stepIdx === 0) return; setDir(-1); setStepIdx(i => i-1); };
 
   const submit = () => {
-  setForm(draft);
-  setStep('form', true);
+  setSubmitError(false);
+  setSubmitting(true);
 
   fetch('https://n8n.dimetrics.com.co/webhook/onboarding-save', {
     method: 'POST',
@@ -1811,11 +1881,21 @@ function FormularioPage() {
       cal_omitir:       draft.cal_omitir,
       formulario_completo: true,
     }),
-  }).catch(err => console.error('Error en submit final:', err));
-
-  setConfirmed(true);
-  fireConfetti();
-  toast({ kind:'ok', title:'Información enviada', desc:'Tu formulario quedó registrado.' });
+  })
+  .then(r => r.json().catch(() => ({})))
+  .then(data => {
+    if (data && data.ok === false) {
+      setSubmitError(true);
+      return;
+    }
+    setForm(draft);
+    setStep('form', true);
+    setConfirmed(true);
+    fireConfetti();
+    toast({ kind:'ok', title:'Información enviada', desc:'Tu formulario quedó registrado.' });
+  })
+  .catch(err => { console.error('Error en submit final:', err); setSubmitError(true); })
+  .finally(() => setSubmitting(false));
 };
 
   const pct = confirmed ? 100 : Math.round(((stepIdx) / WIZARD_STEPS.length) * 100);
@@ -1833,6 +1913,8 @@ function FormularioPage() {
               onBack={() => { setDir(-1); setStepIdx(WIZARD_STEPS.length - 1); }}
               onSubmit={submit}
               onEdit={(i) => { setDir(-1); setStepIdx(i); }}
+              submitting={submitting}
+              submitError={submitError}
             />
           ) : (
           <>
@@ -2761,7 +2843,7 @@ function LogoDropWizard({ fileName, onChange }) {
   );
 }
 
-function ReviewScreen({ draft, onBack, onSubmit, onEdit }) {
+function ReviewScreen({ draft, onBack, onSubmit, onEdit, submitting, submitError }) {
   const sections = [
     { idx:0, title:'Identidad del negocio', items:[
       ['Empresa', draft.empresa], ['Rubro', draft.rubro],
@@ -2844,9 +2926,22 @@ function ReviewScreen({ draft, onBack, onSubmit, onEdit }) {
           </div>
         )}
       </div>
-      <div className="mt-8 pt-6 border-t hairline flex items-center justify-between gap-4">
-        <Btn kind="ghost" onClick={onBack} icon={<IconArrowLeft size={16}/>}>Volver al formulario</Btn>
-        <Btn kind="gold" size="lg" onClick={onSubmit} iconRight={<IconCheck size={16} stroke={2.5}/>}>Confirmar y enviar</Btn>
+      <div className="mt-8 pt-6 border-t hairline flex flex-wrap items-center justify-between gap-4">
+        <Btn kind="ghost" onClick={onBack} disabled={submitting} icon={<IconArrowLeft size={16}/>}>Volver al formulario</Btn>
+        <div className="flex items-center gap-3">
+          {submitError && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-warn fade-in">
+              <IconAlert size={13} stroke={2.5}/> No se pudieron guardar los cambios. Intenta de nuevo.
+            </span>
+          )}
+          <Btn
+            kind="gold" size="lg" onClick={onSubmit} disabled={submitting}
+            icon={submitting ? <span className="inline-block w-4 h-4 rounded-full border-2 border-navy-900/30 border-t-navy-900 animate-spin"/> : null}
+            iconRight={submitting ? null : <IconCheck size={16} stroke={2.5}/>}
+          >
+            {submitting ? 'Enviando…' : 'Confirmar y enviar'}
+          </Btn>
+        </div>
       </div>
     </div>
   );
@@ -2992,6 +3087,37 @@ function fireConfetti() {
 function App() {
   const store = useStore();
   const { page } = useRoute();
+  const [gateLoading, setGateLoading] = useState(true);
+  const [blocked, setBlocked] = useState(null);
+
+  useEffect(() => {
+    const loc = new URLSearchParams(window.location.search).get('loc') || 'BrAkzvwuSYdO3sDC9DL3';
+    fetch(`https://n8n.dimetrics.com.co/webhook/onboarding-load?loc=${encodeURIComponent(loc)}&action=load`)
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.ok === false) {
+          setBlocked({ estado: data.estado, mensaje: data.mensaje });
+        }
+      })
+      .catch(() => {
+        setBlocked({ estado: 'error_desconocido', mensaje: 'Hubo un problema de conexión. Intenta de nuevo en unos minutos.' });
+      })
+      .finally(() => setGateLoading(false));
+  }, []);
+
+  if (gateLoading) {
+    return (
+      <div className="min-h-screen w-full bg-paper-50 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="skeleton w-10 h-10 rounded-full" />
+          <div className="skeleton h-3 w-36" />
+        </div>
+      </div>
+    );
+  }
+
+  if (blocked) return <AccountBlocked estado={blocked.estado} mensaje={blocked.mensaje} />;
+
   let Page;
   switch (page) {
     case 'gmail':      Page = GmailPage; break;
