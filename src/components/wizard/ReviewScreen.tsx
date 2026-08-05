@@ -2,7 +2,7 @@
 import { TONOS } from '../../constants/rubros';
 import { StepHeader } from './StepHeader';
 import { Btn } from '../ui/Btn';
-import { IconCheck, IconEdit, IconArrowLeft } from '../ui/icons';
+import { IconCheck, IconEdit, IconArrowLeft, IconAlert } from '../ui/icons';
 
 interface DraftValues {
   empresa: string;
@@ -39,9 +39,11 @@ interface ReviewScreenProps {
   onBack: () => void;
   onSubmit: () => void;
   onEdit: (i: number) => void;
+  submitting?: boolean;
+  submitError?: boolean;
 }
 
-export function ReviewScreen({ draft, onBack, onSubmit, onEdit }: ReviewScreenProps) {
+export function ReviewScreen({ draft, onBack, onSubmit, onEdit, submitting = false, submitError = false }: ReviewScreenProps) {
   const sections = [
     {
       idx: 0, title: 'Identidad del negocio', items: [
@@ -158,13 +160,27 @@ export function ReviewScreen({ draft, onBack, onSubmit, onEdit }: ReviewScreenPr
           </div>
         )}
       </div>
-      <div className="mt-8 pt-6 border-t hairline flex items-center justify-between gap-4">
-        <Btn kind="ghost" onClick={onBack} icon={<IconArrowLeft size={16} />}>
+      <div className="mt-8 pt-6 border-t hairline flex flex-wrap items-center justify-between gap-4">
+        <Btn kind="ghost" onClick={onBack} disabled={submitting} icon={<IconArrowLeft size={16} />}>
           Volver al formulario
         </Btn>
-        <Btn kind="gold" size="lg" onClick={onSubmit} iconRight={<IconCheck size={16} stroke={2.5} />}>
-          Confirmar y enviar
-        </Btn>
+        <div className="flex items-center gap-3">
+          {submitError && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-warn fade-in">
+              <IconAlert size={13} stroke={2.5} /> No se pudieron guardar los cambios. Intenta de nuevo.
+            </span>
+          )}
+          <Btn
+            kind="gold"
+            size="lg"
+            onClick={onSubmit}
+            disabled={submitting}
+            icon={submitting ? <span className="inline-block w-4 h-4 rounded-full border-2 border-navy-900/30 border-t-navy-900 animate-spin" /> : undefined}
+            iconRight={submitting ? undefined : <IconCheck size={16} stroke={2.5} />}
+          >
+            {submitting ? 'Enviando…' : 'Confirmar y enviar'}
+          </Btn>
+        </div>
       </div>
     </div>
   );

@@ -6,6 +6,8 @@ import { STEPS_META } from '../constants/steps';
 import { RUBROS, TONOS, WIZARD_STEPS, STEP_FIELDS } from '../constants/rubros';
 import { validate } from '../lib/validators';
 import { fireConfetti } from '../lib/confetti';
+import { n8nClient } from '../lib/n8nClient';
+import type { OnboardingLoadResponse, OnboardingSaveResponse } from '../types/onboarding';
 import { DetailLayout } from '../components/layout/DetailLayout';
 import { WizardProgress } from '../components/wizard/WizardProgress';
 import { StepHeader } from '../components/wizard/StepHeader';
@@ -23,7 +25,6 @@ import {
 import { Btn } from '../components/ui/Btn';
 import { IconArrowLeft, IconArrowRight, IconCheck, IconAlert } from '../components/ui/icons';
 
-const BASE_URL = import.meta.env.VITE_N8N_BASE_URL as string;
 const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
 interface Draft {
@@ -114,13 +115,14 @@ export default function FormularioPage() {
   });
   const [fadingOut, setFadingOut] = useState(false);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`${BASE_URL}/onboarding-load?loc=${encodeURIComponent(loc)}`)
-      .then(r => r.json())
-      .then((data: Record<string, unknown>) => {
-        if (cancelled || !data) return;
+    n8nClient.get<OnboardingLoadResponse>('onboarding-load', { loc })
+      .then((data) => {
+        if (cancelled || !data || data.ok === false) return;
         setDraft(prev => ({
           ...prev,
           empresa:       (data.nombre_empresa    ?? prev.empresa    ?? '') as string,
@@ -196,28 +198,30 @@ export default function FormularioPage() {
     if (isLast) { setDir(1); setStepIdx(WIZARD_STEPS.length); return; }
 
     setSaveState('saving');
-    fetch(`${BASE_URL}/onboarding-save`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        locationId: loc,
-        nombre_empresa: draft.empresa,
-        sector: draft.rubro,
-        producto: draft.producto,
-        publico: draft.publico,
-        tono: draft.tono,
-        color_primario: draft.primary,
-        color_secundario: draft.secondary,
-        logo: draft.logoBase64 || draft.logoName || '',
-        telefono: draft.telefono,
-        email: draft.email,
-        sitio_web: draft.web,
-        instagram: draft.instagram,
-        facebook: draft.facebook,
-        whatsapp: draft.whats,
-      }),
+    n8nClient.post<OnboardingSaveResponse>('onboarding-save', {
+      locationId: loc,
+      nombre_empresa: draft.empresa,
+      sector: draft.rubro,
+      producto: draft.producto,
+      publico: draft.publico,
+      tono: draft.tono,
+      color_primario: draft.primary,
+      color_secundario: draft.secondary,
+      logo: draft.logoBase64 || draft.logoName || '',
+      telefono: draft.telefono,
+      email: draft.email,
+      sitio_web: draft.web,
+      instagram: draft.instagram,
+      facebook: draft.facebook,
+      whatsapp: draft.whats,
     })
-      .then(() => { setSaveState('saved'); setTimeout(() => setSaveState('idle'), 700); })
+      .then((data) => {
+        if (data && data.ok === false) {
+          setSaveState('error'); setTimeout(() => setSaveState('idle'), 1800);
+          return;
+        }
+        setSaveState('saved'); setTimeout(() => setSaveState('idle'), 700);
+      })
       .catch(err => { console.error('Error guardando:', err); setSaveState('error'); setTimeout(() => setSaveState('idle'), 1800); });
 
     setDir(1); setStepIdx(i => i + 1);
@@ -226,74 +230,79 @@ export default function FormularioPage() {
   const back = () => { if (stepIdx === 0) return; setDir(-1); setStepIdx(i => i - 1); };
 
   const submit = () => {
-    setForm({
-      empresa: draft.empresa,
-      rubro: draft.rubro,
-      producto: draft.producto,
-      publico: draft.publico,
-      tono: draft.tono,
-      primary: draft.primary,
-      secondary: draft.secondary,
-      logoName: draft.logoName,
-      logoBase64: draft.logoBase64,
-      telefono: draft.telefono,
-      email: draft.email,
-      web: draft.web,
-      instagram: draft.instagram,
-      facebook: draft.facebook,
-      whats: draft.whats,
-      meet: draft.meet,
-      problema: draft.problema,
-      resultado: draft.resultado,
-      diferenciador: draft.diferenciador,
-      objecion: draft.objecion,
-      cta: draft.cta,
-      cal_nombre: draft.cal_nombre,
-      cal_duracion: draft.cal_duracion,
-      cal_reunion: draft.cal_reunion,
-      cal_max_dia: draft.cal_max_dia,
-      cal_gestion: draft.cal_gestion,
-      cal_omitir: draft.cal_omitir,
-    });
-    setStep('form', true);
+    setSubmitError(false);
+    setSubmitting(true);
 
-    fetch(`${BASE_URL}/onboarding-save`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        locationId: loc,
-        nombre_empresa:   draft.empresa,
-        sector:           draft.rubro,
-        producto:           draft.producto,
-        publico:          draft.publico,
-        tono:             draft.tono,
-        color_primario:   draft.primary,
-        color_secundario: draft.secondary,
-        logo:             draft.logoBase64 || draft.logoName || '',
-        telefono:         draft.telefono,
-        email:            draft.email,
-        sitio_web:        draft.web,
-        instagram:        draft.instagram,
-        facebook:         draft.facebook,
-        whatsapp:         draft.whats,
-        problema:         draft.problema,
-        resultado:        draft.resultado,
-        diferenciador:    draft.diferenciador,
-        objecion:         draft.objecion,
-        cta:              draft.cta,
-        cal_nombre:       draft.cal_nombre,
-        cal_duracion:     draft.cal_duracion,
-        cal_reunion:      draft.cal_reunion,
-        cal_max_dia:      draft.cal_max_dia,
-        cal_gestion:      draft.cal_gestion,
-        cal_omitir:       draft.cal_omitir,
-        formulario_completo: true,
-      }),
-    }).catch(err => console.error('Error en submit final:', err));
-
-    setConfirmed(true);
-    fireConfetti();
-    toast({ kind: 'ok', title: 'Información enviada', desc: 'Tu formulario quedó registrado.' });
+    n8nClient.post<OnboardingSaveResponse>('onboarding-save', {
+      locationId: loc,
+      nombre_empresa:   draft.empresa,
+      sector:           draft.rubro,
+      producto:           draft.producto,
+      publico:          draft.publico,
+      tono:             draft.tono,
+      color_primario:   draft.primary,
+      color_secundario: draft.secondary,
+      logo:             draft.logoBase64 || draft.logoName || '',
+      telefono:         draft.telefono,
+      email:            draft.email,
+      sitio_web:        draft.web,
+      instagram:        draft.instagram,
+      facebook:         draft.facebook,
+      whatsapp:         draft.whats,
+      problema:         draft.problema,
+      resultado:        draft.resultado,
+      diferenciador:    draft.diferenciador,
+      objecion:         draft.objecion,
+      cta:              draft.cta,
+      cal_nombre:       draft.cal_nombre,
+      cal_duracion:     draft.cal_duracion,
+      cal_reunion:      draft.cal_reunion,
+      cal_max_dia:      draft.cal_max_dia,
+      cal_gestion:      draft.cal_gestion,
+      cal_omitir:       draft.cal_omitir,
+      formulario_completo: true,
+    })
+      .then((data) => {
+        if (data && data.ok === false) {
+          setSubmitError(true);
+          return;
+        }
+        setForm({
+          empresa: draft.empresa,
+          rubro: draft.rubro,
+          producto: draft.producto,
+          publico: draft.publico,
+          tono: draft.tono,
+          primary: draft.primary,
+          secondary: draft.secondary,
+          logoName: draft.logoName,
+          logoBase64: draft.logoBase64,
+          telefono: draft.telefono,
+          email: draft.email,
+          web: draft.web,
+          instagram: draft.instagram,
+          facebook: draft.facebook,
+          whats: draft.whats,
+          meet: draft.meet,
+          problema: draft.problema,
+          resultado: draft.resultado,
+          diferenciador: draft.diferenciador,
+          objecion: draft.objecion,
+          cta: draft.cta,
+          cal_nombre: draft.cal_nombre,
+          cal_duracion: draft.cal_duracion,
+          cal_reunion: draft.cal_reunion,
+          cal_max_dia: draft.cal_max_dia,
+          cal_gestion: draft.cal_gestion,
+          cal_omitir: draft.cal_omitir,
+        });
+        setStep('form', true);
+        setConfirmed(true);
+        fireConfetti();
+        toast({ kind: 'ok', title: 'Información enviada', desc: 'Tu formulario quedó registrado.' });
+      })
+      .catch(err => { console.error('Error en submit final:', err); setSubmitError(true); })
+      .finally(() => setSubmitting(false));
   };
 
   const pct = confirmed ? 100 : Math.round((stepIdx / WIZARD_STEPS.length) * 100);
@@ -331,6 +340,8 @@ export default function FormularioPage() {
               onBack={() => { setDir(-1); setStepIdx(WIZARD_STEPS.length - 1); }}
               onSubmit={submit}
               onEdit={i => { setDir(-1); setStepIdx(i); }}
+              submitting={submitting}
+              submitError={submitError}
             />
           ) : (
             <>
