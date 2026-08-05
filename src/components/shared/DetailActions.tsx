@@ -4,7 +4,7 @@ import { useOnboardingStore } from '../../store/onboardingStore';
 import { GmailSuccessModal } from '../modals/GmailSuccessModal';
 import { RedesSuccessModal } from '../modals/RedesSuccessModal';
 import { Btn } from '../ui/Btn';
-import { IconCheck } from '../ui/icons';
+import { IconCheck, IconAlert } from '../ui/icons';
 import type { StepKey } from '../../types/onboarding';
 
 interface DetailActionsProps {
@@ -30,6 +30,7 @@ export function DetailActions({ stepKey }: DetailActionsProps) {
     redesData,
     navigateDominio,
     navigateWhatsapp,
+    saveError,
   } = useMarkDone(stepKey);
 
   return (
@@ -60,31 +61,38 @@ export function DetailActions({ stepKey }: DetailActionsProps) {
           <span className="text-ink-700 font-medium">¿Problemas?</span> Escríbenos por WhatsApp al{' '}
           <span className="font-mono text-navy-900">+57 310 482 9105</span> y te ayudamos a configurarlo en vivo.
         </div>
-        <div className="flex gap-2">
-          {completed && (
-            <Btn kind="outline" onClick={markUndone}>
-              Marcar como pendiente
-            </Btn>
+        <div className="flex flex-col items-end gap-2">
+          {saveError && (
+            <span className="inline-flex items-center gap-1.5 text-xs text-warn fade-in">
+              <IconAlert size={12} stroke={2.5} /> No se pudo guardar el cambio. Intenta de nuevo.
+            </span>
           )}
-          {!completed && (
-            <Btn
-              kind="gold"
-              size="lg"
-              onClick={markDone}
-              disabled={verificando}
-              icon={
-                verificando
-                  ? <span className="inline-block w-4 h-4 rounded-full border-2 border-navy-900/30 border-t-navy-900 animate-spin" />
-                  : <IconCheck size={16} stroke={2.5} />
-              }
-            >
-              {verificando
-                ? 'Verificando conexión…'
-                : (stepKey === 'gmail' || stepKey === 'redes')
-                  ? 'Verificar y completar'
-                  : 'Marcar como completado'}
-            </Btn>
-          )}
+          <div className="flex gap-2">
+            {completed && (
+              <Btn kind="outline" onClick={markUndone}>
+                Marcar como pendiente
+              </Btn>
+            )}
+            {!completed && (
+              <Btn
+                kind="gold"
+                size="lg"
+                onClick={markDone}
+                disabled={verificando}
+                icon={
+                  verificando
+                    ? <span className="inline-block w-4 h-4 rounded-full border-2 border-navy-900/30 border-t-navy-900 animate-spin" />
+                    : <IconCheck size={16} stroke={2.5} />
+                }
+              >
+                {verificando
+                  ? 'Verificando conexión…'
+                  : (stepKey === 'gmail' || stepKey === 'redes')
+                    ? 'Verificar y completar'
+                    : 'Marcar como completado'}
+              </Btn>
+            )}
+          </div>
         </div>
       </div>
     </>

@@ -176,3 +176,27 @@ Voy a hacer lo siguiente:
 **"¿Cuántas citas tengo mañana?"**
 → MCP: calendars_get-calendar-events con fecha de mañana →
    Responder con número y detalle de cada cita
+
+## Stack técnico de este repositorio (portal de onboarding)
+
+Este repo también contiene el portal de onboarding del broker (checklist de
+conexión de Gmail, WhatsApp, redes, dominio y formulario inicial). Es una
+app aparte del asistente de CRM descrito arriba, con su propio stack:
+
+- **React 18 + TypeScript + Vite**, código fuente en `src/`.
+- Entry point real: `index-vite.html` (ver `rollupOptions.input` en
+  `vite.config.ts`). El build (`npm run build`) compila `src/` y escribe
+  en `dist/`, renombrando `dist/index-vite.html` → `dist/index.html`.
+- Enrutado con `react-router-dom` (`HashRouter`), estado global con
+  `zustand` (`src/store/onboardingStore.ts`, persistido en localStorage),
+  datos remotos con `@tanstack/react-query` (`src/hooks/useOnboardingLoad.ts`,
+  `useOnboardingSave.ts`) contra webhooks de n8n (`src/lib/n8nClient.ts`).
+- Estilos con Tailwind (`tailwind.config.js`), tokens de color propios
+  (navy/gold/paper/ink/ok/warn).
+- **Deploy: Vercel** (`vercel.json` — `outputDirectory: dist`), no GitHub
+  Pages.
+- **Importante:** el `index.html` en la raíz del repo es un prototipo
+  single-file (React vía Babel standalone, sin build) que quedó de una
+  iteración anterior. **No forma parte del build de Vite** — cualquier
+  cambio de funcionalidad para el portal de onboarding debe hacerse en
+  `src/`, no en ese archivo.

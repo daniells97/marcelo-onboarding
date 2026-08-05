@@ -63,11 +63,20 @@ export interface StepMeta {
   route: string;
 }
 
+export type AccountBlockedEstado =
+  | 'cuenta_inactiva'
+  | 'sin_autorizacion'
+  | 'cuenta_no_encontrada'
+  | 'error_desconocido';
+
 export interface OnboardingLoadResponse {
+  ok?: boolean;
+  estado?: AccountBlockedEstado;
+  mensaje?: string;
+  location_id?: string;
   nombre_empresa?: string;
   nombre_contacto?: string;
   sector?: string;
-  producto?: string;
   producto?: string;
   publico?: string;
   problema?: string;
@@ -107,6 +116,11 @@ export interface VerifyRedesResponse {
   red?: string;
   pagina?: string;
   logo?: string;
+}
+
+export interface OnboardingSaveResponse {
+  ok?: boolean;
+  mensaje?: string;
 }
 
 export interface ToastData {

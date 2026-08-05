@@ -2,9 +2,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { n8nClient } from '../lib/n8nClient';
 import { useOnboardingStore } from '../store/onboardingStore';
-import type { OnboardingLoadResponse } from '../types/onboarding';
+import type { OnboardingLoadResponse, AccountBlockedEstado } from '../types/onboarding';
 
 const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
+
+export interface AccountBlockedInfo {
+  estado: AccountBlockedEstado;
+  mensaje: string;
+}
 
 export function useOnboardingLoad() {
   const loc = new URLSearchParams(window.location.search).get('loc') ?? DEFAULT_LOC;
@@ -20,6 +25,7 @@ export function useOnboardingLoad() {
   useEffect(() => {
     const data = query.data;
     if (!data) return;
+    if (data.ok === false) return; // cuenta bloqueada — no poblar el store
     setForm({
       empresa:       data.nombre_empresa    ?? '',
       rubro:         data.sector            ?? '',
@@ -55,5 +61,17 @@ export function useOnboardingLoad() {
     if (data.nombre_empresa)  patch({ businessName: data.nombre_empresa });
   }, [query.data]);
 
-  return query;
+  const blocked: AccountBlockedInfo | null = query.data && query.data.ok === false
+    ? {
+        estado: query.data.estado ?? 'error_desconocido',
+        mensaje: query.data.mensaje || 'No pudimos cargar tu cuenta.',
+      }
+    : query.isError
+      ? {
+          estado: 'error_desconocido',
+          mensaje: 'Hubo un problema de conexión. Intenta de nuevo en unos minutos.',
+        }
+      : null;
+
+  return { ...query, blocked };
 }

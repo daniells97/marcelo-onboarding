@@ -2,7 +2,8 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useOnboardingStore } from '../store/onboardingStore';
 import { useToast } from '../components/ui/Toast';
-import type { StepKey } from '../types/onboarding';
+import { n8nClient } from '../lib/n8nClient';
+import type { StepKey, OnboardingSaveResponse } from '../types/onboarding';
 
 const BASE_URL = import.meta.env.VITE_N8N_BASE_URL as string;
 const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
@@ -27,23 +28,33 @@ export function useMarkDone(stepKey: StepKey) {
   const [proveedor, setProveedor] = useState('Google Meet');
   const [showRedesModal, setShowRedesModal] = useState(false);
   const [redesData, setRedesData] = useState({ pagina: '', logo: '', red: '' });
+  const [saveError, setSaveError] = useState(false);
 
   const status = steps[stepKey];
 
-  const sendValidador = async (valor: string) => {
-    await fetch(`${BASE_URL}/onboarding-save`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+  const sendValidador = async (valor: string): Promise<boolean> => {
+    setSaveError(false);
+    try {
+      const data = await n8nClient.post<OnboardingSaveResponse>('onboarding-save', {
         locationId: loc,
         validador_paso: stepKey,
         validador_valor: valor,
-      }),
-    }).catch(e => console.error('Error guardando validador:', e));
+      });
+      if (data && data.ok === false) {
+        setSaveError(true);
+        return false;
+      }
+      return true;
+    } catch (e) {
+      console.error('Error guardando validador:', e);
+      setSaveError(true);
+      return false;
+    }
   };
 
   const markUndone = async () => {
-    await sendValidador('no');
+    const ok = await sendValidador('no');
+    if (!ok) return;
     setStep(stepKey, false);
     toast({ title: 'Paso marcado como pendiente' });
   };
@@ -76,7 +87,8 @@ export function useMarkDone(stepKey: StepKey) {
         }
         if (data.status === 'ok') {
           setProveedor(data.proveedor || 'Google Meet');
-          await sendValidador('si');
+          const ok = await sendValidador('si');
+          if (!ok) return;
           setStep(stepKey, true);
           setShowGmailModal(true);
         } else {
@@ -133,7 +145,8 @@ export function useMarkDone(stepKey: StepKey) {
           return;
         }
         if (data.status === 'ok') {
-          await sendValidador('si');
+          const ok = await sendValidador('si');
+          if (!ok) return;
           setStep(stepKey, true);
           setRedesData({
             pagina: resolveN8nField(data.pagina),
@@ -153,7 +166,8 @@ export function useMarkDone(stepKey: StepKey) {
       return;
     }
 
-    await sendValidador('si');
+    const ok = await sendValidador('si');
+    if (!ok) return;
     setStep(stepKey, true);
     toast({ kind: 'ok', title: 'Paso marcado como completado' });
     setTimeout(() => navigate(`/${locationId ?? 'loc_HRZ2042'}`), 900);
@@ -182,5 +196,6 @@ export function useMarkDone(stepKey: StepKey) {
     redesData,
     navigateDominio,
     navigateWhatsapp,
+    saveError,
   };
 }

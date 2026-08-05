@@ -45,3 +45,5 @@ export const IconUpload = (p: IconProps) => <I {...p} d={<><path d="M4 17v2a2 2 
 export const IconSpark = (p: IconProps) => <I {...p} d={<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>} />;
 export const IconSend  = (p: IconProps) => <I {...p} d={<><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></>} />;
 export const IconBot   = (p: IconProps) => <I {...p} d={<><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/><circle cx="9" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r="1" fill="currentColor" stroke="none"/></>} />;
+export const IconPause = (p: IconProps) => <I {...p} d={<><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></>} />;
+export const IconAlertCircle = (p: IconProps) => <I {...p} d={<><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16.2" r=".6" fill="currentColor" stroke="none"/></>} />;
