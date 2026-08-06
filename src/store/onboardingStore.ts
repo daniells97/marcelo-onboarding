@@ -31,6 +31,11 @@ const INITIAL_FORM: FormData = {
   cal_omitir: false,
 };
 
+// Se namespacea por location para que dos subcuentas abiertas en el mismo
+// navegador (ej. soporte revisando varios brokers) no compartan el checklist
+// ni el formulario persistidos en localStorage.
+const STORE_LOC = new URLSearchParams(window.location.search).get('loc') || 'default';
+
 export const useOnboardingStore = create<OnboardingState>()(
   persist(
     (set) => ({
@@ -46,6 +51,6 @@ export const useOnboardingStore = create<OnboardingState>()(
         set(s => ({ form: { ...s.form, ...data } })),
       patch: (data) => set(s => ({ ...s, ...data })),
     }),
-    { name: 'marcelo_onboarding_v1' }
+    { name: `marcelo_onboarding_v1_${STORE_LOC}` }
   )
 );

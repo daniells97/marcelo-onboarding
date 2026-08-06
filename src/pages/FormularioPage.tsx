@@ -214,6 +214,7 @@ export default function FormularioPage() {
       instagram: draft.instagram,
       facebook: draft.facebook,
       whatsapp: draft.whats,
+      meet: draft.meet,
     })
       .then((data) => {
         if (data && data.ok === false) {
@@ -249,6 +250,7 @@ export default function FormularioPage() {
       instagram:        draft.instagram,
       facebook:         draft.facebook,
       whatsapp:         draft.whats,
+      meet:             draft.meet,
       problema:         draft.problema,
       resultado:        draft.resultado,
       diferenciador:    draft.diferenciador,
