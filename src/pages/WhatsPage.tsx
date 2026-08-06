@@ -5,10 +5,14 @@ import { DetailActions } from '../components/shared/DetailActions';
 import { InstructionsList } from '../components/shared/InstructionsList';
 import { VideoCard } from '../components/shared/VideoCard';
 import { FAQ } from '../components/shared/FAQ';
-import { IconAlert } from '../components/ui/icons';
+import { Btn } from '../components/ui/Btn';
+import { IconAlert, IconArrowRight } from '../components/ui/icons';
+
+const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
 export default function WhatsPage() {
   const step = STEPS_META.whatsapp;
+  const loc = new URLSearchParams(window.location.search).get('loc') ?? DEFAULT_LOC;
 
   return (
     <DetailLayout step={step}>
@@ -18,8 +22,26 @@ export default function WhatsPage() {
           <p className="text-sm text-ink-500 mb-4">Tiempo estimado: 10–20 minutos · Requiere verificación Meta Business.</p>
           <InstructionsList items={[
             { title: 'Asegúrate de tener una cuenta de WhatsApp Business activa', sub: 'No confundir con WhatsApp personal. Si aún no la tienes, descarga "WhatsApp Business" y regístrala con el número del negocio.' },
-            { title: 'En GoHighLevel, ve a Settings → Phone Numbers', sub: 'Encontrarás la opción en el menú lateral, dentro de la configuración de la subcuenta.' },
-            { title: 'Selecciona "WhatsApp" e inicia la verificación', sub: 'El sistema te redirigirá a Meta Business Suite para iniciar el proceso oficial de verificación.' },
+            {
+              title: 'Ve a Settings → WhatsApp en tu CRM',
+              sub: 'Puede pedirte "Pay & Subscribe" antes de dejarte continuar — es normal, WhatsApp es un módulo de pago dentro del CRM. Actívalo ahí mismo para seguir.',
+              extra: (
+                <div className="mt-3">
+                  <Btn
+                    as="a"
+                    kind="gold"
+                    size="lg"
+                    iconRight={<IconArrowRight size={16} />}
+                    href={`https://app.marcelocrm.com/v2/location/${loc}/settings/whatsapp`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ir a WhatsApp
+                  </Btn>
+                </div>
+              ),
+            },
+            { title: 'Inicia la verificación con Meta Business', sub: 'El sistema te redirigirá a Meta Business Suite para iniciar el proceso oficial de verificación.' },
             { title: 'Completa Meta Business Verification', sub: 'Meta pedirá documentos de la empresa (RUT, cámara de comercio o equivalente). Revisión promedio: 1–3 días hábiles.' },
             { title: 'Asigna el número a tu subcuenta', sub: 'Cuando Meta apruebe, vuelve al CRM y asigna el número verificado. A partir de ese momento, todos los mensajes entran al panel unificado.' },
           ]} />
@@ -32,7 +54,7 @@ export default function WhatsPage() {
               <div>
                 <div className="text-sm font-medium text-warn">Este paso toma más tiempo</div>
                 <div className="text-xs text-warn/80 mt-1.5 leading-relaxed">
-                  La verificación de Meta es externa y puede tardar entre 1 y 3 días hábiles. Puedes continuar con los otros pasos mientras tanto.
+                  La verificación de Meta es externa y puede tardar entre 1 y 3 días hábiles. Puedes continuar con los otros pasos mientras tanto. Además, GHL puede pedirte activar la suscripción de WhatsApp antes de habilitar la conexión.
                 </div>
               </div>
             </div>
