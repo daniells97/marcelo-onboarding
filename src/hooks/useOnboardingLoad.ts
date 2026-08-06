@@ -38,6 +38,7 @@ export function useOnboardingLoad() {
       instagram:     data.instagram         ?? '',
       whats:         data.whatsapp          ?? '',
       facebook:      data.facebook          ?? '',
+      meet:          data.meet              ?? '',
       telefono:      data.telefono          ?? '',
       email:         data.onboarding_email  ?? '',
       web:           data.sitio_web         ?? '',

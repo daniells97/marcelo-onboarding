@@ -144,6 +144,7 @@ export default function FormularioPage() {
           instagram:     (data.instagram         ?? prev.instagram  ?? '') as string,
           whats:         (data.whatsapp          ?? prev.whats      ?? '') as string,
           facebook:      (data.facebook          ?? prev.facebook   ?? '') as string,
+          meet:          (data.meet              ?? prev.meet       ?? '') as string,
           cal_nombre:    (data.cal_nombre        ?? prev.cal_nombre    ?? '') as string,
           cal_duracion:  (data.cal_duracion      ?? prev.cal_duracion  ?? '30') as string,
           cal_reunion:   (data.cal_reunion       ?? prev.cal_reunion   ?? 'googlemeet') as string,

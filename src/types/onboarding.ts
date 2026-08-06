@@ -94,6 +94,7 @@ export interface OnboardingLoadResponse {
   instagram?: string;
   facebook?: string;
   whatsapp?: string;
+  meet?: string;
   validador_correo?: string;
   validador_whatsapp?: string;
   validador_redes?: string;
