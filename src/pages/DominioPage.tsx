@@ -189,11 +189,11 @@ export default function DominioPage() {
         <div className="slide-in-right grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7">
             <h2 className="font-serif text-2xl text-navy-900 mb-1">Compra tu dominio desde el CRM</h2>
-            <p className="text-sm text-ink-500 mb-6">Tiempo estimado: 5–10 minutos · Sin configuración técnica necesaria.</p>
+            <p className="text-sm text-ink-500 mb-6">Tiempo estimado: 5–10 minutos · Sin manejo de DNS — solo unos clics dentro del CRM.</p>
             <InstructionsList items={[
               {
-                title: 'Busca tu dominio ideal',
-                sub: 'Ve a Settings → Domains → Buy Domain. Usa el nombre de tu empresa o marca.',
+                title: 'Busca y compra tu dominio ideal',
+                sub: 'Ve a Settings → Domains, busca el nombre de tu empresa o marca y haz clic en Buy. El registro toma alrededor de 1 minuto.',
                 extra: (
                   <div className="mt-3 space-y-2">
                     <div>
@@ -206,12 +206,20 @@ export default function DominioPage() {
                 ),
               },
               {
-                title: 'Elige y compra tu dominio',
-                sub: 'Selecciona el dominio que prefieras, elige el plan anual (recomendado) y completa el pago. El dominio se activa en 2–5 minutos.',
+                title: 'Conecta el dominio a tu sitio o funnel',
+                sub: 'Comprarlo no lo activa solo — hay que asignarlo a lo que quieres que muestre. Ve a Settings → Domains → Purchased Domains → clic en "Configure" junto a tu dominio.',
+                extra: (
+                  <div className="mt-3 rounded-lg bg-warnbg border border-warn/25 p-3.5 flex gap-2.5">
+                    <IconAlert size={16} className="text-warn mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-warn leading-relaxed">
+                      <strong>Este es el paso que la gente más se salta.</strong> Dentro de "Configure", haz clic en <strong>"Connect This Domain"</strong>, elige el sitio/funnel que construiste, luego "Continue" → "Continue" → "Add Records" → selecciona el tipo correcto → "Proceed". Un dominio raíz solo puede conectarse a un sitio a la vez (usa subdominios si necesitas más de uno).
+                    </p>
+                  </div>
+                ),
               },
               {
                 title: 'Configura los registros de correo',
-                sub: 'Después de comprar, ve a Settings → Domains → clic en tu dominio → Email Settings. Activa SPF, DKIM y DMARC.',
+                sub: 'Dentro de la configuración de tu dominio, activa SPF, DKIM y DMARC para el envío de correos.',
                 extra: (
                   <div className="mt-3 rounded-lg bg-warnbg border border-warn/25 p-3.5 flex gap-2.5">
                     <IconAlert size={16} className="text-warn mt-0.5 flex-shrink-0" />
@@ -222,13 +230,13 @@ export default function DominioPage() {
                 ),
               },
               {
-                title: '¡Listo! Tu dominio está activo',
+                title: '¡Listo! Tu dominio está conectado',
                 sub: '',
                 extra: (
                   <div className="mt-1 rounded-lg bg-okbg border border-ok/25 p-3.5 flex gap-2.5">
                     <IconCheck size={16} className="text-ok mt-0.5 flex-shrink-0" />
                     <p className="text-xs text-ok leading-relaxed">
-                      Tu dominio quedará completamente activo en <strong>5–10 minutos</strong>. El correo y las landing pages estarán configurados automáticamente.
+                      Los dominios comprados en HighLevel quedan verificados automáticamente (no necesitas propagación DNS manual) — solo asegúrate de haber completado el paso de "Connect This Domain".
                     </p>
                   </div>
                 ),
@@ -240,7 +248,7 @@ export default function DominioPage() {
             <div className="rounded-xl bg-paper-100 border hairline p-5">
               <div className="text-[11px] uppercase tracking-[0.14em] text-ink-500 mb-3">¿Por qué comprar aquí?</div>
               <ul className="space-y-2.5">
-                {['Configuración automática de DNS y correo', 'Soporte técnico incluido sin costo extra', 'Sin complicaciones técnicas, todo en un clic'].map((b, i) => (
+                {['No necesitas tocar DNS ni configurar registros manualmente', 'Verificación automática — sin esperar propagación', 'Soporte técnico incluido sin costo extra'].map((b, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-ink-700">
                     <IconCheck size={14} className="text-ok mt-0.5 flex-shrink-0" />{b}
                   </li>
