@@ -192,8 +192,8 @@ export default function DominioPage() {
             <p className="text-sm text-ink-500 mb-6">Tiempo estimado: 5–10 minutos · Sin manejo de DNS — solo unos clics dentro del CRM.</p>
             <InstructionsList items={[
               {
-                title: 'Busca y compra tu dominio ideal',
-                sub: 'Ve a Settings → Domains, busca el nombre de tu empresa o marca y haz clic en Buy. El registro toma alrededor de 1 minuto.',
+                title: 'Busca tu dominio y cómpralo',
+                sub: 'Escribe el nombre de tu empresa o marca en el buscador y haz clic en "Buy" junto a la opción que te guste. Toma alrededor de 1 minuto.',
                 extra: (
                   <div className="mt-3 space-y-2">
                     <div>
@@ -206,20 +206,24 @@ export default function DominioPage() {
                 ),
               },
               {
-                title: 'Conecta el dominio a tu sitio o funnel',
-                sub: 'Comprarlo no lo activa solo — hay que asignarlo a lo que quieres que muestre. Ve a Settings → Domains → Purchased Domains → clic en "Configure" junto a tu dominio.',
-                extra: (
-                  <div className="mt-3 rounded-lg bg-warnbg border border-warn/25 p-3.5 flex gap-2.5">
-                    <IconAlert size={16} className="text-warn mt-0.5 flex-shrink-0" />
-                    <p className="text-xs text-warn leading-relaxed">
-                      <strong>Este es el paso que la gente más se salta.</strong> Dentro de "Configure", haz clic en <strong>"Connect This Domain"</strong>, elige el sitio/funnel que construiste, luego "Continue" → "Continue" → "Add Records" → selecciona el tipo correcto → "Proceed". Un dominio raíz solo puede conectarse a un sitio a la vez (usa subdominios si necesitas más de uno).
-                    </p>
-                  </div>
-                ),
+                title: 'Abre la configuración de tu dominio nuevo',
+                sub: 'En la misma sección, entra a "Purchased Domains" y haz clic en "Configure" junto al dominio que acabas de comprar.',
               },
               {
-                title: 'Configura los registros de correo',
-                sub: 'Dentro de la configuración de tu dominio, activa SPF, DKIM y DMARC para el envío de correos.',
+                title: 'Haz clic en "Connect This Domain"',
+                sub: 'Es el paso que más se salta la gente, y sin él el dominio queda comprado pero sin mostrar nada.',
+              },
+              {
+                title: 'Elige qué va a abrir ese dominio',
+                sub: 'Selecciona tu sitio web, funnel o tienda de la lista — lo que hayas construido en tu CRM.',
+              },
+              {
+                title: 'Sigue el asistente hasta el final',
+                sub: 'Haz clic en "Continue", otra vez en "Continue", luego en "Add Records", elige el tipo que te sugiere y termina con "Proceed".',
+              },
+              {
+                title: 'Activa los registros de correo',
+                sub: 'Busca la opción de correo dentro de la configuración del dominio y activa SPF, DKIM y DMARC.',
                 extra: (
                   <div className="mt-3 rounded-lg bg-warnbg border border-warn/25 p-3.5 flex gap-2.5">
                     <IconAlert size={16} className="text-warn mt-0.5 flex-shrink-0" />
@@ -236,7 +240,7 @@ export default function DominioPage() {
                   <div className="mt-1 rounded-lg bg-okbg border border-ok/25 p-3.5 flex gap-2.5">
                     <IconCheck size={16} className="text-ok mt-0.5 flex-shrink-0" />
                     <p className="text-xs text-ok leading-relaxed">
-                      Los dominios comprados en HighLevel quedan verificados automáticamente (no necesitas propagación DNS manual) — solo asegúrate de haber completado el paso de "Connect This Domain".
+                      Los dominios comprados en HighLevel se verifican solos, sin esperar propagación de DNS — con el paso de "Connect This Domain" ya completado, tu dominio queda funcionando.
                     </p>
                   </div>
                 ),
