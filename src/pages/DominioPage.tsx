@@ -33,55 +33,66 @@ function DnsRecord({ fields }: { fields: [string, string][] }) {
   );
 }
 
+const VERIFICAR_TITLE = 'Conecta el dominio en tu CRM';
+const VERIFICAR_SUB = 'Ve a Settings → Domains & URL Redirects → clic en "+ Connect a domain", pega tu dominio (o subdominio) y confirma.';
+
 const PROVIDER_STEPS: Record<string, { title: string; sub: string; extra?: React.ReactNode }[]> = {
   cloudflare: [
     { title: 'Ingresa a Cloudflare y selecciona tu dominio', sub: 'Ve a dash.cloudflare.com, inicia sesión y selecciona el dominio que quieres conectar.' },
     { title: 'Ve a DNS → Records → Add Record', sub: 'En el panel izquierdo selecciona DNS, luego haz clic en "Add Record".' },
-    { title: 'Crea el registro CNAME con estos valores', sub: '', extra: <DnsRecord fields={[['Type','CNAME'],['Name','@ (o www)'],['Target','hosted.gohighlevel.com'],['Proxy','OFF — solo DNS']]} /> },
-    { title: 'Guarda y espera la propagación', sub: 'Cloudflare es muy rápido: propagación en 1–5 minutos en la mayoría de los casos.' },
-    { title: 'Verifica en tu CRM', sub: 'Ve a Settings → Domains → Add Domain → pega tu dominio → clic en Verify.' },
+    { title: 'Crea el registro CNAME con estos valores', sub: 'Recomendado: usa un subdominio (ej. "www") — es la forma más simple y no afecta ningún sitio que ya tengas.', extra: <DnsRecord fields={[['Type','CNAME'],['Name','www (o el subdominio que prefieras)'],['Target','sites.ludicrous.cloud'],['Proxy status','DNS only — Cloudflare NO soporta el proxy activado']]} /> },
+    { title: '¿Prefieres el dominio raíz (sin www)?', sub: 'Cloudflare sí soporta CNAME en la raíz ("CNAME flattening"), así que puedes usar el mismo registro con Name "@" en vez de "www".' },
+    { title: 'Guarda y espera la propagación', sub: 'Cloudflare suele propagar en minutos, pero el CRM puede tardar hasta 24 horas en reconocerlo y emitir el SSL.' },
+    { title: VERIFICAR_TITLE, sub: VERIFICAR_SUB },
   ],
   hostinger: [
     { title: 'Ingresa a hPanel y selecciona tu dominio', sub: 'Ve a hpanel.hostinger.com, abre Domains y selecciona el dominio que quieres conectar.' },
     { title: 'Ve a DNS / Zone Editor', sub: 'Busca la sección "DNS / Zone Editor" dentro de las opciones de tu dominio.' },
-    { title: 'Agrega el registro CNAME con estos valores', sub: '', extra: <DnsRecord fields={[['Type','CNAME'],['Name','@'],['Points to','hosted.gohighlevel.com'],['TTL','3600']]} /> },
-    { title: 'Guarda y espera la propagación', sub: 'La propagación tarda aproximadamente 30 minutos en Hostinger.' },
-    { title: 'Verifica en tu CRM', sub: 'Ve a Settings → Domains → Add Domain → pega tu dominio → clic en Verify.' },
+    { title: 'Agrega el registro CNAME con estos valores', sub: 'Recomendado: usa un subdominio, así no afectas tu sitio actual si ya tienes uno.', extra: <DnsRecord fields={[['Type','CNAME'],['Name','www'],['Points to','sites.ludicrous.cloud'],['TTL','3600']]} /> },
+    { title: '¿Prefieres el dominio raíz (sin www)?', sub: 'Hostinger no permite CNAME en la raíz. Usa un registro A en su lugar:', extra: <DnsRecord fields={[['Type','A'],['Name','@'],['Points to','162.159.140.166'],['TTL','3600']]} /> },
+    { title: 'Guarda y espera la propagación', sub: 'La propagación tarda aproximadamente 30 minutos en Hostinger; el CRM puede tardar hasta 24 horas en reconocerlo.' },
+    { title: VERIFICAR_TITLE, sub: VERIFICAR_SUB },
   ],
   godaddy: [
     { title: 'Ingresa a GoDaddy y abre tus dominios', sub: 'Ve a godaddy.com → My Products → Domains → Manage.' },
     { title: 'Selecciona tu dominio → DNS → Add New Record', sub: 'Haz clic en el dominio, luego en la pestaña DNS y en "Add New Record".' },
-    { title: 'Agrega el registro CNAME para www', sub: 'Para el subdominio www:', extra: <DnsRecord fields={[['Type','CNAME'],['Host','www'],['Points to','hosted.gohighlevel.com'],['TTL','1 hour']]} /> },
-    { title: 'Para el dominio raíz, consulta soporte', sub: 'GoDaddy requiere un registro tipo A para la raíz (@). La IP de destino cambia; contacta al soporte de Marcelo CRM para obtenerla.' },
-    { title: 'Guarda y espera la propagación', sub: 'GoDaddy puede tardar entre 30 minutos y 2 horas.' },
+    { title: 'Agrega el registro CNAME para www', sub: 'Recomendado — para el subdominio www:', extra: <DnsRecord fields={[['Type','CNAME'],['Host','www'],['Points to','sites.ludicrous.cloud'],['TTL','1 hour']]} /> },
+    { title: '¿Prefieres el dominio raíz (sin www)?', sub: 'GoDaddy requiere un registro tipo A para la raíz (@):', extra: <DnsRecord fields={[['Type','A'],['Host','@'],['Points to','162.159.140.166'],['TTL','1 hour']]} /> },
+    { title: 'Guarda y espera la propagación', sub: 'GoDaddy puede tardar entre 30 minutos y 2 horas; el CRM puede tardar hasta 24 horas en reconocerlo.' },
+    { title: VERIFICAR_TITLE, sub: VERIFICAR_SUB },
   ],
   namecheap: [
     { title: 'Ingresa a Namecheap → Domain List → Manage', sub: 'Ve a namecheap.com, abre Domain List y haz clic en Manage junto a tu dominio.' },
     { title: 'Abre la pestaña Advanced DNS', sub: 'Haz clic en "Advanced DNS" en la parte superior del panel de tu dominio.' },
-    { title: 'Agrega el registro CNAME', sub: 'Haz clic en "Add New Record" y completa los campos:', extra: <DnsRecord fields={[['Type','CNAME Record'],['Host','www'],['Value','hosted.gohighlevel.com'],['TTL','Auto']]} /> },
-    { title: 'Guarda y espera la propagación', sub: 'La propagación en Namecheap toma aproximadamente 30 minutos.' },
-    { title: 'Verifica en tu CRM', sub: 'Ve a Settings → Domains → Add Domain → pega tu dominio → clic en Verify.' },
+    { title: 'Agrega el registro CNAME', sub: 'Recomendado — haz clic en "Add New Record" y completa los campos:', extra: <DnsRecord fields={[['Type','CNAME Record'],['Host','www'],['Value','sites.ludicrous.cloud'],['TTL','Auto']]} /> },
+    { title: '¿Prefieres el dominio raíz (sin www)?', sub: 'Namecheap no soporta CNAME en la raíz. Usa un registro A:', extra: <DnsRecord fields={[['Type','A Record'],['Host','@'],['Value','162.159.140.166'],['TTL','Auto']]} /> },
+    { title: 'Guarda y espera la propagación', sub: 'La propagación en Namecheap toma aproximadamente 30 minutos; el CRM puede tardar hasta 24 horas en reconocerlo.' },
+    { title: VERIFICAR_TITLE, sub: VERIFICAR_SUB },
   ],
   google: [
     { title: 'Ingresa al panel de tu dominio', sub: 'Ve a domains.google.com (o squarespace.com/domains si tu dominio migró a Squarespace después de 2023).' },
     { title: 'Selecciona tu dominio → DNS → Custom Records', sub: 'Abre la configuración DNS y busca la sección "Custom Records" o "Registros personalizados".' },
-    { title: 'Agrega el registro CNAME', sub: 'Crea un nuevo registro con estos valores:', extra: <DnsRecord fields={[['Type','CNAME'],['Host','www'],['Data','hosted.gohighlevel.com']]} /> },
-    { title: 'Guarda y espera la propagación', sub: 'La propagación suele tomar entre 15 y 60 minutos.' },
-    { title: 'Verifica en tu CRM', sub: 'Ve a Settings → Domains → Add Domain → pega tu dominio → clic en Verify.' },
+    { title: 'Agrega el registro CNAME', sub: 'Recomendado — crea un nuevo registro con estos valores:', extra: <DnsRecord fields={[['Type','CNAME'],['Host','www'],['Data','sites.ludicrous.cloud']]} /> },
+    { title: '¿Prefieres el dominio raíz (sin www)?', sub: 'Usa un registro A en la raíz en su lugar:', extra: <DnsRecord fields={[['Type','A'],['Host','@'],['Data','162.159.140.166']]} /> },
+    { title: 'Guarda y espera la propagación', sub: 'La propagación suele tomar entre 15 y 60 minutos; el CRM puede tardar hasta 24 horas en reconocerlo.' },
+    { title: VERIFICAR_TITLE, sub: VERIFICAR_SUB },
   ],
   porkbun: [
     { title: 'Ingresa a Porkbun → Account → Domain Management', sub: 'Ve a porkbun.com, inicia sesión y abre Domain Management.' },
     { title: 'Selecciona tu dominio → DNS Records → Edit', sub: 'Haz clic en el botón de edición de DNS del dominio que quieres conectar.' },
-    { title: 'Agrega el registro CNAME', sub: 'Completa el formulario con estos valores:', extra: <DnsRecord fields={[['Type','CNAME'],['Host','(vacío para raíz)'],['Answer','hosted.gohighlevel.com'],['TTL','300']]} /> },
-    { title: 'Guarda y espera la propagación', sub: 'La propagación en Porkbun toma entre 15 y 30 minutos.' },
-    { title: 'Verifica en tu CRM', sub: 'Ve a Settings → Domains → Add Domain → pega tu dominio → clic en Verify.' },
+    { title: 'Agrega el registro CNAME', sub: 'Recomendado — completa el formulario con estos valores:', extra: <DnsRecord fields={[['Type','CNAME'],['Host','www'],['Answer','sites.ludicrous.cloud'],['TTL','300']]} /> },
+    { title: '¿Prefieres el dominio raíz (sin www)?', sub: 'Usa un registro A dejando el Host vacío:', extra: <DnsRecord fields={[['Type','A'],['Host','(vacío para raíz)'],['Answer','162.159.140.166'],['TTL','300']]} /> },
+    { title: 'Guarda y espera la propagación', sub: 'La propagación en Porkbun toma entre 15 y 30 minutos; el CRM puede tardar hasta 24 horas en reconocerlo.' },
+    { title: VERIFICAR_TITLE, sub: VERIFICAR_SUB },
   ],
   otro: [
     { title: 'Ingresa al panel de control de tu proveedor', sub: 'Accede con la cuenta con la que registraste el dominio.' },
     { title: 'Busca la sección de gestión DNS', sub: 'Puede llamarse "DNS", "Zone Editor", "Gestión DNS" o "Advanced DNS". Consulta la ayuda de tu proveedor si no la encuentras.' },
-    { title: 'Agrega un registro CNAME apuntando a:', sub: '', extra: <div className="mt-2 inline-flex items-center gap-2 bg-paper-100 border hairline rounded-md px-2.5 py-1.5 text-xs font-mono text-navy-900">hosted.gohighlevel.com</div> },
-    { title: 'Espera la propagación', sub: 'El tiempo varía: desde 15 minutos hasta 2 horas según el proveedor.' },
-    { title: 'Verifica en tu CRM', sub: 'Ve a Settings → Domains → Add Domain → pega tu dominio → clic en Verify.' },
+    { title: 'Si usas un subdominio (recomendado), agrega un CNAME:', sub: '', extra: <DnsRecord fields={[['Type','CNAME'],['Host','www (o el que prefieras)'],['Target','sites.ludicrous.cloud']]} /> },
+    { title: 'Si usas el dominio raíz (sin www), agrega un registro A:', sub: 'No todos los proveedores permiten CNAME en la raíz — usa A en ese caso.', extra: <DnsRecord fields={[['Type','A'],['Host','@'],['Target','162.159.140.166']]} /> },
+    { title: 'Si usas Cloudflare', sub: 'El proxy (nube naranja) debe estar apagado — "DNS only". GHL no soporta el proxy de Cloudflare activado.' },
+    { title: 'Espera la propagación', sub: 'El tiempo varía según tu proveedor; el CRM puede tardar hasta 24 horas en reconocer el cambio.' },
+    { title: VERIFICAR_TITLE, sub: VERIFICAR_SUB },
   ],
 };
 
@@ -89,8 +100,8 @@ const FAQ_ITEMS = [
   { q: '¿Puedo usar un subdominio en lugar del dominio principal?',   a: 'Sí, es lo más recomendable. Por ejemplo: "paginas.tu-dominio.com" — así no afectas tu sitio principal si ya tienes uno.' },
   { q: 'Ya tengo página web, ¿la voy a perder?',                      a: 'No, siempre que uses un subdominio diferente. Si conectas el dominio raíz (tu-dominio.com), sustituirá lo que haya ahí. Para no perder tu web, usa un subdominio.' },
   { q: '¿Incluye certificado SSL?',                                   a: 'Sí. Una vez que el dominio queda verificado, el CRM emite automáticamente un certificado SSL gratuito (HTTPS) en cuestión de minutos.' },
-  { q: '¿Qué pasa si el dominio tarda más de 2 horas en verificar?', a: 'Usa dnschecker.org para confirmar que el registro CNAME se haya propagado globalmente. Si no aparece, revisa que lo guardaste correctamente en tu proveedor.' },
-  { q: '¿Puedo conectar varios dominios?',                            a: 'Sí. Puedes agregar múltiples dominios desde Settings → Domains, útil si manejas diferentes marcas o embudos de venta.' },
+  { q: '¿Qué pasa si el dominio tarda más de 24 horas en verificar?', a: 'Usa dnschecker.org para confirmar que el registro se haya propagado globalmente. Si no aparece, revisa que lo guardaste correctamente en tu proveedor y que el nombre/host sea exactamente el que pediste conectar.' },
+  { q: '¿Puedo conectar varios dominios?',                            a: 'Sí. Puedes agregar múltiples dominios desde Settings → Domains & URL Redirects, útil si manejas diferentes marcas o embudos de venta.' },
   { q: '¿Cuánto cuesta comprar un dominio en Marcelo CRM?',           a: 'El precio varía según la extensión (.com, .co, .net, etc.). Los dominios .com generalmente cuestan entre $12 y $15 USD anuales. Puedes ver los precios exactos al buscar tu dominio en el panel.' },
 ];
 
@@ -281,9 +292,9 @@ export default function DominioPage() {
             <div className="mt-5 rounded-lg bg-warnbg border border-warn/25 p-4 flex gap-2.5">
               <IconAlert size={16} className="text-warn mt-0.5 flex-shrink-0" />
               <p className="text-xs text-warn leading-relaxed">
-                <strong>Si después de 2 horas no verifica</strong>, usa{' '}
+                <strong>Si después de 24 horas no verifica</strong>, usa{' '}
                 <a href="https://dnschecker.org" target="_blank" rel="noopener noreferrer" className="underline font-medium">dnschecker.org</a>
-                {' '}para confirmar que el CNAME esté propagado globalmente.
+                {' '}para confirmar que el registro esté propagado globalmente.
               </p>
             </div>
             <div className="mt-4">
@@ -295,12 +306,20 @@ export default function DominioPage() {
 
           <aside className="lg:col-span-5 space-y-5">
             <VideoCard duration="4:30" />
-            <div className="rounded-xl bg-paper-100 border hairline p-5">
-              <div className="text-[11px] uppercase tracking-[0.14em] text-ink-500 mb-2">Destino CNAME (todos los proveedores)</div>
-              <div className="bg-white border hairline rounded-md px-2.5 py-1.5 text-xs font-mono text-navy-900 inline-block">
-                hosted.gohighlevel.com
+            <div className="rounded-xl bg-paper-100 border hairline p-5 space-y-3">
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.14em] text-ink-500 mb-2">Subdominio (recomendado) — CNAME</div>
+                <div className="bg-white border hairline rounded-md px-2.5 py-1.5 text-xs font-mono text-navy-900 inline-block">
+                  sites.ludicrous.cloud
+                </div>
               </div>
-              <p className="text-xs text-ink-500 mt-2 leading-relaxed">Este valor es igual sin importar tu proveedor de dominio.</p>
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.14em] text-ink-500 mb-2">Dominio raíz (sin www) — A record</div>
+                <div className="bg-white border hairline rounded-md px-2.5 py-1.5 text-xs font-mono text-navy-900 inline-block">
+                  162.159.140.166
+                </div>
+              </div>
+              <p className="text-xs text-ink-500 leading-relaxed">Estos valores son iguales sin importar tu proveedor de dominio.</p>
             </div>
           </aside>
         </div>
