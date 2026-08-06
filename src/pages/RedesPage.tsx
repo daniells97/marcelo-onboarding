@@ -5,9 +5,14 @@ import { DetailActions } from '../components/shared/DetailActions';
 import { InstructionsList } from '../components/shared/InstructionsList';
 import { VideoCard } from '../components/shared/VideoCard';
 import { FAQ } from '../components/shared/FAQ';
+import { Btn } from '../components/ui/Btn';
+import { IconArrowRight } from '../components/ui/icons';
+
+const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
 export default function RedesPage() {
   const step = STEPS_META.redes;
+  const loc = new URLSearchParams(window.location.search).get('loc') ?? DEFAULT_LOC;
 
   return (
     <DetailLayout step={step}>
@@ -16,7 +21,25 @@ export default function RedesPage() {
           <h2 className="font-serif text-2xl text-navy-900 mb-1">Cómo conectarlo</h2>
           <p className="text-sm text-ink-500 mb-4">Tiempo estimado: 4 minutos · Necesitas ser administrador de la página.</p>
           <InstructionsList items={[
-            { title: 'Ve a Settings → Integrations en GoHighLevel', sub: 'Encontrarás integraciones nativas con Facebook e Instagram en la misma sección que Google.' },
+            {
+              title: 'Ve a Settings → Integrations en GoHighLevel',
+              sub: 'Encontrarás integraciones nativas con Facebook e Instagram en la misma sección que Google.',
+              extra: (
+                <div className="mt-3">
+                  <Btn
+                    as="a"
+                    kind="gold"
+                    size="lg"
+                    iconRight={<IconArrowRight size={16} />}
+                    href={`https://app.marcelocrm.com/v2/location/${loc}/settings/lc-integrations`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ir a Integraciones
+                  </Btn>
+                </div>
+              ),
+            },
             { title: 'Busca "Facebook" y haz clic en Connect', sub: 'Una ventana emergente te llevará al login de Facebook. Permite ventanas emergentes en tu navegador.' },
             { title: 'Inicia sesión con el perfil administrador', sub: 'Importante: debes ser administrador de la Página, no solo editor. Si no lo eres, pide el acceso primero.' },
             { title: 'Selecciona la Página correcta', sub: 'Si administras varias páginas, marca únicamente la del negocio. Puedes conectar más adelante si lo necesitas.' },
