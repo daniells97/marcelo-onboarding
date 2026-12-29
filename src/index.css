@@ -61,3 +61,37 @@ details[open] .chev { transform: rotate(180deg); }
 }
 input:disabled, textarea:disabled { background: transparent; color: #3F4756; cursor: default; }
 .num-pill { font-variant-numeric: tabular-nums; }
+
+/* ── Fondo interactivo de la pantalla "Abre tu onboarding" ── */
+.aurora { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .55; will-change: transform; }
+.aurora-1 { width: 55vmax; height: 55vmax; left: -15vmax; top: -20vmax; background: radial-gradient(circle, #B68436 0%, transparent 65%); animation: aurora-a 22s ease-in-out infinite alternate; }
+.aurora-2 { width: 50vmax; height: 50vmax; right: -18vmax; bottom: -22vmax; background: radial-gradient(circle, #334672 0%, transparent 65%); opacity: .8; animation: aurora-b 26s ease-in-out infinite alternate; }
+.aurora-3 { width: 30vmax; height: 30vmax; left: 45%; top: 35%; background: radial-gradient(circle, #8E6429 0%, transparent 65%); opacity: .35; animation: aurora-c 18s ease-in-out infinite alternate; }
+@keyframes aurora-a { to { transform: translate(18vmax, 12vmax) scale(1.15); } }
+@keyframes aurora-b { to { transform: translate(-14vmax, -10vmax) scale(1.1); } }
+@keyframes aurora-c { to { transform: translate(-20vmax, 10vmax) scale(.85); } }
+.reticula {
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+.borde-dorado { position: relative; }
+.borde-dorado::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--giro, 0deg), rgba(227,192,106,.0), rgba(227,192,106,.85), rgba(227,192,106,.0) 30%, rgba(227,192,106,.0) 70%, rgba(227,192,106,.5), rgba(227,192,106,.0));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: giro 8s linear infinite;
+}
+@property --giro { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes giro { to { --giro: 360deg; } }
+.brillo { position: relative; overflow: hidden; }
+.brillo::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+  animation: brillo 3.2s ease-in-out infinite;
+}
+@keyframes brillo { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .borde-dorado::before, .brillo::after { animation: none; }
+}
