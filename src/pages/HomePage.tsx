@@ -14,7 +14,7 @@ import { IconArrowRight, IconSpark } from '../components/ui/icons';
 import type { StepMeta } from '../types/onboarding';
 import { ASSISTANT_ENABLED } from '../lib/location';
 
-function StepCard({ meta, status }: { meta: StepMeta; status: boolean | 'error' | null }) {
+function StepCard({ meta, status, delay = 0 }: { meta: StepMeta; status: boolean | 'error' | null; delay?: number }) {
   const navigate = useNavigate();
   const { locationId } = useParams<{ locationId: string }>();
   const Icon = meta.icon;
@@ -29,7 +29,8 @@ function StepCard({ meta, status }: { meta: StepMeta; status: boolean | 'error' 
       as="button"
       onClick={() => navigate(`/${locationId}/${meta.route}`)}
       hover
-      className={`w-full text-left p-5 flex items-center gap-5 group ${stateClasses}`}
+      style={{ animationDelay: `${delay}ms` }}
+      className={`tarjeta-luz subir w-full text-left p-5 flex items-center gap-5 group rounded-2xl transition-all duration-300 hover:-translate-y-0.5 ${stateClasses}`}
     >
       <div className="flex items-center gap-4 flex-1 min-w-0">
         <div className="flex flex-col items-center gap-2 flex-shrink-0">
@@ -37,7 +38,7 @@ function StepCard({ meta, status }: { meta: StepMeta; status: boolean | 'error' 
           <span className="text-[10px] font-mono text-ink-500 num-pill">0{meta.idx}</span>
         </div>
         <div className="w-px self-stretch vert-dash" />
-        <div className="w-11 h-11 rounded-lg bg-paper-100 text-navy-900 grid place-items-center flex-shrink-0 group-hover:bg-gold-100 transition-colors">
+        <div className="w-12 h-12 rounded-xl bg-paper-100 text-navy-900 grid place-items-center flex-shrink-0 group-hover:bg-gold-100 group-hover:scale-110 transition-all duration-300">
           <Icon size={20} />
         </div>
         <div className="min-w-0">
@@ -50,7 +51,7 @@ function StepCard({ meta, status }: { meta: StepMeta; status: boolean | 'error' 
       </div>
       <div className="flex items-center gap-2 text-ink-500 group-hover:text-navy-900 transition-colors flex-shrink-0">
         <span className="hidden sm:inline text-xs">{status === true ? 'Ver detalles' : 'Configurar'}</span>
-        <IconArrowRight size={16} />
+        <span className="grid place-items-center w-8 h-8 rounded-full border border-white/10 group-hover:border-gold-300/60 group-hover:bg-gold-300 group-hover:text-navy-900 transition-all duration-300"><IconArrowRight size={15} /></span>
       </div>
     </Card>
   );
@@ -104,6 +105,7 @@ export default function HomePage() {
             <Btn
               kind="gold"
               size="lg"
+              className="brillo rounded-xl shadow-[0_12px_30px_-10px_rgba(227,192,106,0.6)]"
               onClick={() => navigate(`/${locationId}/${nextPending.route}`)}
               iconRight={<IconArrowRight size={16} />}
             >
@@ -116,19 +118,19 @@ export default function HomePage() {
         {loading ? <SkeletonChecklist /> : (
           <div className="space-y-12 fade-in">
             {blocks.map(([blockName, items], bi) => (
-              <section key={blockName} className="grid lg:grid-cols-12 gap-6 lg:gap-10">
-                <div className="lg:col-span-3">
+              <section key={blockName} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+                <div className="lg:col-span-3 subir" style={{ animationDelay: `${bi * 90}ms` }}>
                   <div className="flex items-start gap-3">
-                    <div className="font-serif text-4xl text-gold-400 leading-none num-pill">0{bi + 1}</div>
+                    <div className="font-serif text-5xl text-transparent bg-clip-text bg-gradient-to-b from-gold-200 to-gold-500 leading-none num-pill">0{bi + 1}</div>
                     <div>
                       <div className="text-[11px] uppercase tracking-[0.18em] text-ink-500">Bloque</div>
                       <div className="font-serif text-xl text-navy-900 mt-0.5">{blockName}</div>
                     </div>
                   </div>
                 </div>
-                <div className="lg:col-span-9 space-y-3">
+                <div className="lg:col-span-9 space-y-3 min-w-0">
                   {items.map(meta => (
-                    <StepCard key={meta.key} meta={meta} status={state.steps[meta.key] as boolean | 'error' | null} />
+                    <StepCard key={meta.key} meta={meta} delay={80 + meta.idx * 90} status={state.steps[meta.key] as boolean | 'error' | null} />
                   ))}
                 </div>
               </section>

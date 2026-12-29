@@ -75,7 +75,11 @@ export function FondoInteractivo() {
       mouse.x = x; mouse.y = y; mouse.activo = true;
       if (haloRef.current) haloRef.current.style.transform = `translate(${x - 300}px, ${y - 300}px)`;
     };
-    const onMouse = (e: PointerEvent) => mover(e.clientX, e.clientY);
+    const onMouse = (e: PointerEvent) => {
+      mover(e.clientX, e.clientY);
+      const t = (e.target as Element | null)?.closest?.('.tarjeta-luz') as HTMLElement | null;
+      if (t) { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', `${e.clientX - r.left}px`); t.style.setProperty('--my', `${e.clientY - r.top}px`); }
+    };
     const onLeave = () => { mouse.activo = false; };
     const onResize = () => { crear(); if (reducir) dibujar(); };
 

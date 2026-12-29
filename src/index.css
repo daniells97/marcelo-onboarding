@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  html, body { background: #FBFAF7; color: #1A1F2A; }
+  html, body { background: #0A1322; color: #FBFAF7; color-scheme: dark; }
   body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 }
 
@@ -59,7 +59,7 @@ details[open] .chev { transform: rotate(180deg); }
   90%  { opacity: 0.8; }
   100% { transform: translate3d(var(--dx,40px), var(--dy,-120px), 0) scale(1.3); opacity: 0; }
 }
-input:disabled, textarea:disabled { background: transparent; color: #3F4756; cursor: default; }
+input:disabled, textarea:disabled { background: transparent; color: #D9D3C2; cursor: default; }
 .num-pill { font-variant-numeric: tabular-nums; }
 
 /* ── Fondo interactivo de la pantalla "Abre tu onboarding" ── */
@@ -95,3 +95,70 @@ input:disabled, textarea:disabled { background: transparent; color: #3F4756; cur
 @media (prefers-reduced-motion: reduce) {
   .aurora, .borde-dorado::before, .brillo::after { animation: none; }
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   Tema oscuro del portal (mismo lenguaje que "Abre tu onboarding").
+   Los componentes se escribieron para fondo claro: aquí se traducen sus
+   colores a superficies de vidrio sobre el fondo interactivo.
+   ════════════════════════════════════════════════════════════════════ */
+.tema-oscuro { --vidrio: rgba(16,28,50,.62); --texto: #FBFAF7; --texto-2: #D9D3C2; --texto-3: rgba(217,211,194,.68); --linea: rgba(255,255,255,.09); }
+
+/* Superficies */
+.tema-oscuro .bg-white { background-color: var(--vidrio); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.tema-oscuro .bg-paper-50, .tema-oscuro .bg-paper-50\/50, .tema-oscuro .bg-paper-50\/85 { background-color: rgba(255,255,255,.035); }
+.tema-oscuro .bg-paper-100 { background-color: rgba(255,255,255,.06); }
+.tema-oscuro .bg-paper-200, .tema-oscuro .bg-paper-300\/40 { background-color: rgba(255,255,255,.1); }
+.tema-oscuro .bg-gold-100, .tema-oscuro .group:hover .group-hover\:bg-gold-100, .tema-oscuro .group:hover .group-hover\:bg-gold-200 { background-color: rgba(227,192,106,.18); color: #E3C06A; }
+.tema-oscuro .bg-gold-50\/30 { background-color: rgba(227,192,106,.06); }
+.tema-oscuro .group:hover .group-hover\:bg-paper-200 { background-color: rgba(255,255,255,.12); }
+.tema-oscuro .hover\:bg-paper-50:hover, .tema-oscuro .hover\:bg-paper-100:hover { background-color: rgba(255,255,255,.07); }
+.tema-oscuro .bg-navy-900 { background-color: rgba(8,15,28,.55); }
+.tema-oscuro .bg-okbg, .tema-oscuro .bg-okbg\/20 { background-color: rgba(31,122,90,.16); }
+.tema-oscuro .bg-warnbg { background-color: rgba(184,92,30,.16); }
+
+/* Estados "seleccionado" (opciones, pasos del asistente): dorado en vez de azul */
+.tema-oscuro .bg-navy-900.border-navy-900 { background-color: rgba(227,192,106,.16); border-color: #E3C06A; color: #FBFAF7; }
+.tema-oscuro .rounded-full.bg-navy-900 { background-color: #E3C06A; color: #0F1A2E; }
+
+/* Texto */
+.tema-oscuro .text-navy-900, .tema-oscuro .text-ink-900, .tema-oscuro .text-navy-700 { color: var(--texto); }
+.tema-oscuro .text-ink-700 { color: var(--texto-2); }
+.tema-oscuro .text-ink-500 { color: var(--texto-3); }
+.tema-oscuro .text-ink-400, .tema-oscuro .text-ink-400\/90 { color: rgba(217,211,194,.5); }
+.tema-oscuro .text-gold-500, .tema-oscuro .text-gold-600 { color: #E3C06A; }
+.tema-oscuro .text-ok { color: #6FD6A8; }
+.tema-oscuro .text-warn { color: #F4A66E; }
+.tema-oscuro .text-emerald-700 { color: #6FD6A8; }
+.tema-oscuro .hover\:text-navy-900:hover, .tema-oscuro .group:hover .group-hover\:text-navy-900 { color: #E3C06A; }
+.tema-oscuro .placeholder\:text-ink-400::placeholder { color: rgba(217,211,194,.4); }
+/* Texto oscuro sobre dorado se mantiene oscuro */
+.tema-oscuro :is(.bg-gold-400, .bg-gold-300, .bg-gold-200).text-navy-900,
+.tema-oscuro :is(.bg-gold-400, .bg-gold-300) .text-navy-900 { color: #0F1A2E; }
+
+/* Bordes y sombras */
+.tema-oscuro .hairline { border-color: var(--linea); }
+.tema-oscuro .hairline-strong, .tema-oscuro .border-paper-300 { border-color: rgba(255,255,255,.15); }
+.tema-oscuro .border-navy-700, .tema-oscuro .border-navy-900 { border-color: #E3C06A; }
+.tema-oscuro .border-navy-900\/30 { border-color: rgba(255,255,255,.2); }
+.tema-oscuro .hover\:border-navy-500:hover, .tema-oscuro .hover\:border-navy-700:hover { border-color: rgba(227,192,106,.6); }
+.tema-oscuro .border-ok\/20, .tema-oscuro .border-ok\/25, .tema-oscuro .border-ok\/30 { border-color: rgba(111,214,168,.28); }
+.tema-oscuro .shadow-card { box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 14px 34px -18px rgba(0,0,0,.75); }
+.tema-oscuro .shadow-cardHover, .tema-oscuro .hover\:shadow-cardHover:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(227,192,106,.35), 0 20px 50px -20px rgba(227,192,106,.35); }
+.tema-oscuro .dash-border { background-image: linear-gradient(90deg, rgba(255,255,255,.18) 50%, transparent 50%); }
+.tema-oscuro .vert-dash { background-image: linear-gradient(rgba(255,255,255,.18) 50%, transparent 50%); }
+.tema-oscuro .skeleton { background: linear-gradient(90deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.05) 100%); background-size: 200% 100%; }
+.tema-oscuro .btn-primario-oscuro, .tema-oscuro .bg-navy-900.text-paper-50.shadow-sm { background-color: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+.tema-oscuro option { background: #0F1A2E; color: #FBFAF7; }
+.tema-oscuro input, .tema-oscuro textarea, .tema-oscuro select { color: var(--texto); }
+.tema-oscuro input:-webkit-autofill { -webkit-text-fill-color: #FBFAF7; transition: background-color 9999s; }
+
+/* Tarjetas que siguen al cursor con un brillo dorado */
+.tarjeta-luz { position: relative; overflow: hidden; }
+.tarjeta-luz::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(227,192,106,.12), transparent 45%);
+}
+.tarjeta-luz:hover::after { opacity: 1; }
+.subir { animation: subir .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .subir { animation: none; } }

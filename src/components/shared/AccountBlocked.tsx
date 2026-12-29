@@ -35,7 +35,7 @@ export function AccountBlocked({ estado, mensaje }: AccountBlockedProps) {
   }, [auto]);
 
   return (
-    <div className="min-h-screen w-full bg-navy-900 flex items-center justify-center p-6">
+    <div className="min-h-screen w-full flex items-center justify-center p-6">
       <Card className="w-full max-w-md p-10 text-center">
         <div className={`mx-auto w-14 h-14 rounded-full grid place-items-center mb-6 ${isPaused ? 'bg-warnbg text-warn' : 'bg-paper-50 text-ink-500'}`}>
           {estado === 'snapshot_pendiente' ? <IconClock size={24} stroke={1.5} /> : isPaused ? <IconPause size={24} stroke={1.5} /> : <IconAlertCircle size={24} stroke={1.5} />}

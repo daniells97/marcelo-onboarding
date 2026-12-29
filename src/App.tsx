@@ -32,10 +32,10 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen w-full bg-paper-50 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="skeleton w-10 h-10 rounded-full" />
-          <div className="skeleton h-3 w-36" />
+      <div className="min-h-screen w-full flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4 fade-in">
+          <img src="/assets/marcelo-logo.png" alt="" className="w-16 h-16 object-contain animate-pulse" />
+          <div className="text-xs uppercase tracking-[0.2em] text-paper-300/70">Cargando tu onboarding…</div>
         </div>
       </div>
     );

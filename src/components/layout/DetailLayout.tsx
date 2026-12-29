@@ -26,8 +26,7 @@ export function DetailLayout({ step, children }: DetailLayoutProps) {
   return (
     <div>
       {/* compact navy header */}
-      <header className="bg-navy-900 text-paper-50 relative overflow-hidden noise">
-        <div className="absolute inset-0 grid-bg opacity-60" />
+      <header className="text-paper-50 relative">
         <div className="max-w-5xl mx-auto px-6 lg:px-10 relative">
           <div className="flex items-center justify-between py-4 border-b border-white/10">
             <a href={`#/${locId}`} className="flex items-center gap-3 group">
@@ -52,21 +51,21 @@ export function DetailLayout({ step, children }: DetailLayoutProps) {
               <IconArrowLeft size={14} /> Volver al checklist
             </button>
             <div className="flex items-start gap-5">
-              <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 grid place-items-center text-gold-300 flex-shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-gold-300/10 border border-gold-300/30 grid place-items-center text-gold-300 flex-shrink-0 shadow-[0_0_40px_-10px_rgba(227,192,106,0.6)]">
                 <Icon size={26} />
               </div>
               <div className="flex-1">
                 <div className="text-[11px] uppercase tracking-[0.18em] text-gold-300 mb-1">Paso 0{step.idx} · {step.block}</div>
-                <h1 className="font-serif text-3xl lg:text-[40px] leading-tight">{step.title}</h1>
+                <h1 className="font-serif text-4xl lg:text-[52px] leading-[1.05]">{step.title}</h1>
                 <p className="text-paper-300/80 text-sm mt-2 max-w-xl">{step.desc}</p>
               </div>
             </div>
           </div>
         </div>
       </header>
-      <main className="max-w-5xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
+      <main className="max-w-5xl mx-auto px-6 lg:px-10 py-10 lg:py-14 subir">
         {/* status banner */}
-        <div className={`mb-10 rounded-xl border p-5 flex flex-wrap items-center gap-4 ${completed ? 'bg-okbg border-ok/20' : 'bg-warnbg border-warn/20'}`}>
+        <div className={`mb-10 rounded-2xl border p-5 backdrop-blur-md flex flex-wrap items-center gap-4 ${completed ? 'bg-okbg border-ok/20' : 'bg-warnbg border-warn/20'}`}>
           <div className={`w-10 h-10 rounded-full grid place-items-center ${completed ? 'bg-ok text-white' : 'bg-warn text-white'}`}>
             {completed ? <IconCheck size={18} stroke={3} /> : <IconAlert size={18} stroke={2} />}
           </div>
