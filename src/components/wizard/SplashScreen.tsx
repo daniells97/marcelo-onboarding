@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { IconArrowRight } from '../ui/icons';
 
-const SPLASH_VIDEO = 'https://raw.githubusercontent.com/daniells97/videomarcelo/main/Cinematic_Brand_Intro_Video_Generation.mp4';
+const SPLASH_VIDEO = '/videos/intro.mp4';
 
 interface SplashScreenProps {
   fadingOut: boolean;

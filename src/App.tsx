@@ -1,5 +1,6 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
+import { ASSISTANT_ENABLED, getLocationId, portalPath } from './lib/location';
 import { ToastProvider } from './components/ui/Toast';
 import { useOnboardingLoad } from './hooks/useOnboardingLoad';
 import { AccountBlocked } from './components/shared/AccountBlocked';
@@ -17,11 +18,13 @@ const PAGES: Record<string, React.ComponentType> = {
   redes:      RedesPage,
   dominio:    DominioPage,
   formulario: FormularioPage,
-  asistente:  AsistentePage,
+  // El asistente depende de un flujo de n8n apagado: solo se monta si está habilitado.
+  ...(ASSISTANT_ENABLED ? { asistente: AsistentePage } : {}),
 };
 
 export default function App() {
-  const { page = 'home' } = useParams<{ page?: string }>();
+  const { page = 'home', locationId } = useParams<{ page?: string; locationId?: string }>();
+  const loc = getLocationId();
   // Corre para toda ruta bajo /:locationId — incluida la navegación directa
   // por hash a /gmail, /whatsapp, /redes, /dominio y /formulario — porque
   // App es el único componente montado en ambos patrones de ruta.
@@ -37,6 +40,9 @@ export default function App() {
       </div>
     );
   }
+
+  // El #/<loc> debe coincidir con ?loc= (evita mezclar datos de dos subcuentas).
+  if (loc && locationId !== loc) return <Navigate to={portalPath(loc, page === 'home' ? undefined : page)} replace />;
 
   if (blocked) {
     return <AccountBlocked estado={blocked.estado} mensaje={blocked.mensaje} />;

@@ -1,43 +1,43 @@
-﻿import { z } from 'zod';
+const REQ = ['empresa', 'rubro', 'producto', 'publico', 'tono', 'telefono', 'email', 'resultado', 'cta', 'cal_nombre'];
+const URL_FIELDS = ['web', 'meet'];
+const PHONE_FIELDS = ['telefono', 'whats'];
+
+const digits = (s: string) => s.replace(/\D/g, '');
+
+/** Limpia el valor al salir del campo (espacios, https://, @, mayúsculas del correo). */
+export function normalizeField(k: string, v: unknown): unknown {
+  if (typeof v !== 'string') return v;
+  let s = v.replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (k === 'email') s = s.toLowerCase().replace(/\s/g, '');
+  if (URL_FIELDS.includes(k) && !/^https?:\/\//i.test(s) && /\.[a-z]{2,}/i.test(s)) s = `https://${s.replace(/^\/+/, '')}`;
+  if (k === 'instagram') {
+    const m = s.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+    s = m ? `@${m[1]}` : s.startsWith('@') ? s : `@${s}`;
+  }
+  if (k === 'primary' || k === 'secondary') s = s.startsWith('#') ? s.toUpperCase() : `#${s.toUpperCase()}`;
+  return s;
+}
 
 export function validate(k: string, v: unknown): string | null {
   const s = (v ?? '').toString().trim();
-  const REQ = ['empresa','rubro','producto','publico','tono','telefono','email','resultado','cta'];
   if (REQ.includes(k) && !s) return 'Este campo es obligatorio';
-  if (k === 'email' && s && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return 'Formato de correo inválido';
-  if (k === 'telefono' && s && s.replace(/\D/g,'').length < 7) return 'Número demasiado corto';
-  if (k === 'web' && s && !/^https?:\/\//i.test(s)) return 'Debe empezar con http:// o https://';
+  if (!s) return null;
+  if (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return 'Formato de correo inválido';
+  if (PHONE_FIELDS.includes(k)) {
+    const n = digits(s).length;
+    if (n < 7) return 'Número demasiado corto';
+    if (n > 15) return 'Número demasiado largo';
+    if (/[^\d\s()+.-]/.test(s)) return 'Usa solo números, espacios y +';
+  }
+  if (URL_FIELDS.includes(k)) {
+    try {
+      const u = new URL(s);
+      if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return 'Escribe un enlace válido (https://…)';
+    } catch { return 'Escribe un enlace válido (https://…)'; }
+  }
+  if (k === 'instagram' && !/^@?[A-Za-z0-9._]{1,30}$/.test(s)) return 'Usuario de Instagram inválido';
+  if ((k === 'primary' || k === 'secondary') && !/^#[0-9A-Fa-f]{6}$/.test(s)) return 'Color inválido';
+  if (['producto', 'publico', 'resultado'].includes(k) && s.length < 10) return 'Cuéntanos un poco más (mín. 10 caracteres)';
   return null;
 }
-
-export const formSchema = z.object({
-  empresa:       z.string().min(1, 'Este campo es obligatorio'),
-  rubro:         z.string().min(1, 'Este campo es obligatorio'),
-  producto:       z.string().min(1, 'Este campo es obligatorio'),
-  publico:       z.string().min(1, 'Este campo es obligatorio'),
-  problema:      z.string().optional().default(''),
-  resultado:     z.string().min(1, 'Este campo es obligatorio'),
-  diferenciador: z.string().optional().default(''),
-  objecion:      z.string().optional().default(''),
-  cta:           z.string().min(1, 'Este campo es obligatorio'),
-  tono:          z.string().min(1, 'Este campo es obligatorio'),
-  primary:       z.string().optional().default('#0F1A2E'),
-  secondary:     z.string().optional().default('#D4A14A'),
-  logoName:      z.string().optional().default(''),
-  logoBase64:    z.string().optional(),
-  telefono:      z.string().min(7, 'Número demasiado corto'),
-  email:         z.string().email('Formato de correo inválido'),
-  web:           z.string().refine(v => !v || /^https?:\/\//i.test(v), { message: 'Debe empezar con http:// o https://' }).optional().default(''),
-  instagram:     z.string().optional().default(''),
-  facebook:      z.string().optional().default(''),
-  whats:         z.string().optional().default(''),
-  meet:          z.string().optional().default(''),
-  cal_nombre:    z.string().optional().default(''),
-  cal_duracion:  z.string().default('30'),
-  cal_reunion:   z.string().default('googlemeet'),
-  cal_max_dia:   z.string().default('0'),
-  cal_gestion:   z.string().default('si'),
-  cal_omitir:    z.boolean().default(false),
-});
-
-export type FormValues = z.infer<typeof formSchema>;

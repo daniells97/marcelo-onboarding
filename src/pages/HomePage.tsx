@@ -12,6 +12,7 @@ import { Btn } from '../components/ui/Btn';
 import { StatusIcon } from '../components/ui/StatusIcon';
 import { IconArrowRight, IconSpark } from '../components/ui/icons';
 import type { StepMeta } from '../types/onboarding';
+import { ASSISTANT_ENABLED } from '../lib/location';
 
 function StepCard({ meta, status }: { meta: StepMeta; status: boolean | 'error' | null }) {
   const navigate = useNavigate();
@@ -73,8 +74,8 @@ export default function HomePage() {
   }, []);
 
   const requiredKeys = Object.values(STEPS_META).filter(m => m.required).map(m => m.key);
-  const done = requiredKeys.filter(k => state.steps[k] === true).length + (state.steps.dominio === true ? 1 : 0);
-  const total = 5;
+  const done = Object.values(STEPS_META).filter(m => state.steps[m.key] === true).length;
+  const total = Object.keys(STEPS_META).length;
 
   const allRequiredDone = requiredKeys.every(k => state.steps[k] === true);
 
@@ -97,7 +98,7 @@ export default function HomePage() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 pb-6 border-b hairline">
           <div>
             <div className="text-[11px] uppercase tracking-[0.18em] text-ink-500 mb-2">Tu checklist</div>
-            <h2 className="font-serif text-3xl lg:text-4xl text-navy-900">5 pasos para activar tu cuenta</h2>
+            <h2 className="font-serif text-3xl lg:text-4xl text-navy-900">{total} pasos para activar tu cuenta</h2>
           </div>
           {nextPending && (
             <Btn
@@ -136,7 +137,7 @@ export default function HomePage() {
         )}
 
         {/* CRM ready banner — only when all 4 required steps are complete */}
-        {!loading && allRequiredDone && (
+        {!loading && allRequiredDone && ASSISTANT_ENABLED && (
           <div className="mt-12 fade-in">
             <button
               onClick={() => navigate(`/${locationId}/asistente`)}
@@ -177,9 +178,10 @@ export default function HomePage() {
               <IconSpark size={14} />
             </div>
             <div>
-              <div className="text-ink-700">Verificación automática cada 6 horas</div>
+              <div className="text-ink-700">Tu avance se guarda automáticamente</div>
               <div className="text-xs text-ink-500 mt-0.5">
-                n8n revisa el estado de tus integraciones y actualiza este panel. Última revisión: {state.lastCheck}.
+                Puedes cerrar esta página y continuar después desde el mismo enlace.
+                {state.loadedAt && <> Actualizado: {state.loadedAt.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}.</>}
               </div>
             </div>
           </div>

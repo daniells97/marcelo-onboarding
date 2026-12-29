@@ -1,3 +1,4 @@
+import { CRM_BASE, getLocationId } from '../lib/location';
 import React from 'react';
 import { STEPS_META } from '../constants/steps';
 import { DetailLayout } from '../components/layout/DetailLayout';
@@ -8,11 +9,10 @@ import { FAQ } from '../components/shared/FAQ';
 import { Btn } from '../components/ui/Btn';
 import { IconAlert, IconArrowRight } from '../components/ui/icons';
 
-const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
 export default function WhatsPage() {
   const step = STEPS_META.whatsapp;
-  const loc = new URLSearchParams(window.location.search).get('loc') ?? DEFAULT_LOC;
+  const loc = getLocationId() ?? '';
 
   return (
     <DetailLayout step={step}>
@@ -32,7 +32,7 @@ export default function WhatsPage() {
                     kind="gold"
                     size="lg"
                     iconRight={<IconArrowRight size={16} />}
-                    href={`https://app.marcelocrm.com/v2/location/${loc}/settings/whatsapp`}
+                    href={`${CRM_BASE}/v2/location/${loc}/settings/whatsapp`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

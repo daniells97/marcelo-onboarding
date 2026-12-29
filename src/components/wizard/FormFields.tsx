@@ -278,6 +278,10 @@ export function FloatingInput({
           onFocus={() => setFocused(true)}
           onBlur={() => { setFocused(false); onBlur?.(); }}
           onChange={e => onChange(e.target.value)}
+          aria-invalid={showErr || undefined}
+          aria-required={required || undefined}
+          maxLength={500}
+          autoComplete={type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'on'}
           className="w-full bg-transparent outline-none pt-5 pb-1.5 px-3 pr-9 text-[14px] text-navy-900"
         />
         {showOk && (
@@ -292,7 +296,7 @@ export function FloatingInput({
         )}
       </label>
       {showErr && (
-        <div className="text-xs text-warn mt-1.5 flex items-center gap-1">
+        <div role="alert" className="text-xs text-warn mt-1.5 flex items-center gap-1">
           <IconAlert size={11} stroke={2} /> {error}
         </div>
       )}
@@ -331,6 +335,9 @@ export function FloatingTextarea({
           {label}{required && <span className={showErr ? 'text-warn' : 'text-gold-500'}> *</span>}
         </span>
         <textarea
+          aria-invalid={showErr || undefined}
+          aria-required={required || undefined}
+          maxLength={2000}
           rows={rows}
           value={value || ''}
           placeholder={floaty ? (placeholder || '') : ''}
@@ -351,7 +358,7 @@ export function FloatingTextarea({
         )}
       </label>
       {showErr && (
-        <div className="text-xs text-warn mt-1.5 flex items-center gap-1">
+        <div role="alert" className="text-xs text-warn mt-1.5 flex items-center gap-1">
           <IconAlert size={11} stroke={2} /> {error}
         </div>
       )}
@@ -432,7 +439,7 @@ interface ChipGroupProps {
 
 export function ChipGroup({ label, required, options, onChange, selectedId, error, variant = 'rubro' }: ChipGroupProps) {
   return (
-    <div>
+    <div role="group" aria-label={label} data-invalid={error ? 'true' : undefined}>
       <div className="flex items-baseline justify-between mb-3">
         <div className="text-[11px] uppercase tracking-[0.12em] text-ink-500">
           {label}{required && <span className={error ? 'text-warn' : 'text-gold-500'} style={{ letterSpacing: 0 }}> *</span>}
@@ -454,6 +461,7 @@ export function ChipGroup({ label, required, options, onChange, selectedId, erro
             <button
               key={opt.id}
               type="button"
+              aria-pressed={active}
               onClick={() => onChange(opt.id)}
               className={`text-left p-3.5 rounded-lg border transition-all relative group ${
                 active

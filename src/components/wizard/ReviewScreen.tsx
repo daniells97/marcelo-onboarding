@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { TONOS } from '../../constants/rubros';
 import { StepHeader } from './StepHeader';
 import { Btn } from '../ui/Btn';
@@ -67,7 +67,7 @@ export function ReviewScreen({ draft, onBack, onSubmit, onEdit, submitting = fal
         ['Tono', (TONOS.find(t => t.id === draft.tono)?.label) || draft.tono],
         ['Color primario', draft.primary, 'color'],
         ['Color secundario', draft.secondary, 'color'],
-        ['Logo', draft.logoName],
+        ['Logo', draft.logoName ? (draft.logoName.startsWith('http') || draft.logoName.startsWith('data:') ? 'Cargado ✓' : draft.logoName) : ''],
       ] as [string, string, string?][],
     },
     {

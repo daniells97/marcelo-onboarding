@@ -1,3 +1,4 @@
+import { useOnboardingStore } from '../../store/onboardingStore';
 import React from 'react';
 import { IconClock } from '../ui/icons';
 
@@ -14,6 +15,7 @@ export function Header({ locationId, businessName, contactName, logoEmpresa, pro
   const { done, total } = progress;
   const pct = total ? Math.round((done / total) * 100) : 0;
 
+  const loadedAt = useOnboardingStore(st => st.loadedAt);
   return (
     <header className="bg-navy-900 text-paper-50 relative overflow-hidden noise">
       <div className="absolute inset-0 grid-bg opacity-60" />
@@ -29,7 +31,7 @@ export function Header({ locationId, businessName, contactName, logoEmpresa, pro
           <div className="hidden md:flex items-center gap-3 text-xs text-paper-300/80">
             <span className="font-mono">{locationId}</span>
             <span className="w-1 h-1 rounded-full bg-paper-300/40" />
-            <span className="flex items-center gap-1.5"><IconClock size={12} /> Verificado hace 2 h</span>
+            {loadedAt && <span className="flex items-center gap-1.5"><IconClock size={12} /> Actualizado {loadedAt.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</span>}
           </div>
         </div>
 

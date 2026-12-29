@@ -54,7 +54,7 @@ const HERO_CHIPS = [
   '"¿Cuántos leads llegaron ayer?"',
 ];
 
-const ASISTENTE_URL = 'https://n8n.dimetrics.com.co/webhook/asistente';
+const ASISTENTE_URL = '/api/assistant';
 
 interface AsisteResponse {
   respuesta?: string;
@@ -75,9 +75,7 @@ async function fetchRespuesta(
   const text = await res.text();
   if (!text) throw new Error('Respuesta vacía del servidor');
   const clean = text.trim().replace(/^=/, '');
-  console.log('RAW response:', text);
   const data = JSON.parse(clean) as AsisteResponse;
-  console.log('Parsed:', data);
   const respuesta = data?.respuesta || data?.output || 'Sin respuesta';
   return respuesta;
 }
@@ -88,7 +86,9 @@ function getTime() {
 
 function renderText(raw: string): string {
   if (!raw) return '';
+  // Se escapa primero: antes el texto de la IA se insertaba como HTML (riesgo XSS).
   return raw
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*\((.+?)\)\*/g, '<span class="italic text-ink-400 text-[13px]">($1)</span>');
 }

@@ -1,3 +1,4 @@
+import { CRM_BASE, getLocationId } from '../lib/location';
 import React, { useState } from 'react';
 import { STEPS_META } from '../constants/steps';
 import { DetailLayout } from '../components/layout/DetailLayout';
@@ -9,7 +10,6 @@ import { Badge } from '../components/ui/Badge';
 import { Btn } from '../components/ui/Btn';
 import { IconArrowRight, IconArrowLeft, IconGlobe, IconAlert, IconCheck } from '../components/ui/icons';
 
-const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
 const PROVIDERS = [
   { id: 'cloudflare', label: 'Cloudflare' },
@@ -107,11 +107,11 @@ const FAQ_ITEMS = [
 
 export default function DominioPage() {
   const step = STEPS_META.dominio;
-  const loc = new URLSearchParams(window.location.search).get('loc') ?? DEFAULT_LOC;
+  const loc = getLocationId() ?? '';
   const [path, setPath] = useState<null | 'comprar' | 'conectar'>(null);
   const [provider, setProvider] = useState('cloudflare');
 
-  const crmDomainsUrl = `https://app.marcelocrm.com/v2/location/${loc}/settings/domain`;
+  const crmDomainsUrl = `${CRM_BASE}/v2/location/${loc}/settings/domain`;
 
   function PathCrumb({ label }: { label: string }) {
     return (

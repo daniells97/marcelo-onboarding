@@ -1,4 +1,4 @@
-﻿export const RUBROS = [
+export const RUBROS = [
   { id:'inmobiliaria', label:'Inmobiliaria',      desc:'Venta o alquiler de propiedades', emoji:'▦' },
   { id:'seguros',      label:'Seguros',           desc:'Corretaje, pólizas, asesoría',    emoji:'◈' },
   { id:'consultoria',  label:'Consultoría',       desc:'B2B, estrategia, coaching',       emoji:'◎' },

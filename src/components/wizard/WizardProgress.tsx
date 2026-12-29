@@ -27,7 +27,12 @@ export function WizardProgress({ steps, current, pct, onJump }: WizardProgressPr
           style={{ width: `${pct}%` }}
         />
       </div>
-      <div className="mt-4 grid grid-cols-4 gap-3">
+      {/* Móvil: solo el paso actual (la grilla de 6 tarjetas no cabe). */}
+      <div className="mt-3 sm:hidden text-sm text-ink-700">
+        <span className="font-mono text-xs text-ink-500">Paso {Math.min(current + 1, steps.length)} de {steps.length}</span>
+        {current < steps.length && <> · <span className="font-medium text-navy-900">{steps[current].title}</span></>}
+      </div>
+      <div className="mt-4 hidden sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {steps.map((s, i) => {
           const state = i < current ? 'done' : i === current ? 'active' : 'todo';
           return (
@@ -35,6 +40,7 @@ export function WizardProgress({ steps, current, pct, onJump }: WizardProgressPr
               key={s.id}
               onClick={() => onJump(i)}
               disabled={i >= current}
+              aria-current={state === 'active' ? 'step' : undefined}
               className={`text-left p-3 rounded-lg border transition-all ${
                 state === 'active'
                   ? 'bg-navy-900 text-paper-50 border-navy-900'

@@ -5,6 +5,7 @@ import { GmailSuccessModal } from '../modals/GmailSuccessModal';
 import { RedesSuccessModal } from '../modals/RedesSuccessModal';
 import { Btn } from '../ui/Btn';
 import { IconCheck, IconAlert } from '../ui/icons';
+import { SUPPORT_WHATSAPP, supportUrl } from '../../lib/location';
 import type { StepKey } from '../../types/onboarding';
 
 interface DetailActionsProps {
@@ -58,8 +59,14 @@ export function DetailActions({ stepKey }: DetailActionsProps) {
 
       <div className="mt-10 pt-8 border-t hairline flex flex-wrap items-center justify-between gap-4">
         <div className="text-xs text-ink-500 max-w-md">
-          <span className="text-ink-700 font-medium">¿Problemas?</span> Escríbenos por WhatsApp al{' '}
-          <span className="font-mono text-navy-900">+57 310 482 9105</span> y te ayudamos a configurarlo en vivo.
+          {supportUrl && (
+            <>
+              <span className="text-ink-700 font-medium">¿Problemas?</span>{' '}
+              <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-gold-400 underline-offset-2 hover:text-navy-900">
+                Escríbenos por WhatsApp{SUPPORT_WHATSAPP ? ` al ${SUPPORT_WHATSAPP}` : ''}
+              </a>{' '}y te ayudamos a configurarlo en vivo.
+            </>
+          )}
         </div>
         <div className="flex flex-col items-end gap-2">
           {saveError && (

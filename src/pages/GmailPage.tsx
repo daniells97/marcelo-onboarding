@@ -1,3 +1,4 @@
+import { CRM_BASE, getLocationId } from '../lib/location';
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { STEPS_META } from '../constants/steps';
@@ -9,12 +10,11 @@ import { FAQ } from '../components/shared/FAQ';
 import { Btn } from '../components/ui/Btn';
 import { IconArrowRight, IconCheck } from '../components/ui/icons';
 
-const DEFAULT_LOC = import.meta.env.VITE_DEFAULT_LOCATION_ID as string;
 
 export default function GmailPage() {
   const step = STEPS_META.gmail;
   const { locationId } = useParams<{ locationId: string }>();
-  const loc = new URLSearchParams(window.location.search).get('loc') ?? DEFAULT_LOC;
+  const loc = getLocationId() ?? '';
   const [zoomImg, setZoomImg] = useState(false);
 
   return (
@@ -33,7 +33,7 @@ export default function GmailPage() {
                     kind="gold"
                     size="lg"
                     iconRight={<IconArrowRight size={16} />}
-                    href={`https://app.marcelocrm.com/v2/location/${loc}/settings/calendars/connections`}
+                    href={`${CRM_BASE}/v2/location/${loc}/settings/calendars/connections`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

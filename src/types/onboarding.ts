@@ -1,4 +1,4 @@
-﻿import type { ComponentType } from 'react';
+import type { ComponentType } from 'react';
 
 export type StepKey = 'form' | 'gmail' | 'whatsapp' | 'redes' | 'dominio';
 
@@ -44,7 +44,7 @@ export interface OnboardingState {
   locationId: string;
   businessName: string;
   contactName: string;
-  lastCheck: string;
+  loadedAt: Date | null;
   steps: StepsState;
   form: FormData;
   setStep: (key: StepKey, value: boolean) => void;
@@ -67,6 +67,8 @@ export type AccountBlockedEstado =
   | 'cuenta_inactiva'
   | 'sin_autorizacion'
   | 'cuenta_no_encontrada'
+  | 'snapshot_pendiente'
+  | 'datos_invalidos'
   | 'error_desconocido';
 
 export interface OnboardingLoadResponse {
@@ -104,16 +106,21 @@ export interface OnboardingLoadResponse {
   cal_reunion?: string;
   cal_max_dia?: string;
   cal_gestion?: string;
-  cal_omitir?: boolean;
+  cal_omitir?: boolean | string;
+  completed?: boolean;
+  formulario_completo?: boolean;
 }
 
 export interface VerifyCalendarioResponse {
-  status: 'ok' | 'error';
-  proveedor?: string;
+  status: 'ok' | 'error' | 'pendiente';
+  proveedor?: string | null;
+  mensaje?: string;
 }
 
 export interface VerifyRedesResponse {
-  status: 'ok' | 'error';
+  status: 'ok' | 'error' | 'pendiente';
+  mensaje?: string;
+  regalo?: 'generando' | 'existente';
   red?: string;
   pagina?: string;
   logo?: string;
@@ -121,7 +128,9 @@ export interface VerifyRedesResponse {
 
 export interface OnboardingSaveResponse {
   ok?: boolean;
+  success?: boolean;
   mensaje?: string;
+  logoUrl?: string;
 }
 
 export interface ToastData {

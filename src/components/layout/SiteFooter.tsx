@@ -1,5 +1,7 @@
 import React from 'react';
+import { SUPPORT_WHATSAPP, supportUrl } from '../../lib/location';
 
+// Antes: enlaces "#" vacíos y un WhatsApp de demo. Ahora solo se muestra soporte si está configurado.
 export function SiteFooter() {
   return (
     <footer className="border-t hairline mt-16 py-8">
@@ -8,11 +10,13 @@ export function SiteFooter() {
           <span className="font-serif text-sm text-navy-900">Marcelo <span className="italic text-gold-500">CRM</span></span>
           <span>· Portal privado · No comparta su enlace</span>
         </div>
-        <div className="flex gap-5">
-          <a href="#" className="hover:text-navy-900">Soporte</a>
-          <a href="#" className="hover:text-navy-900">WhatsApp: +57 310 482 9105</a>
-          <a href="#" className="hover:text-navy-900">Privacidad</a>
-        </div>
+        {supportUrl && (
+          <div className="flex gap-5">
+            <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="hover:text-navy-900">
+              Soporte por WhatsApp: {SUPPORT_WHATSAPP}
+            </a>
+          </div>
+        )}
       </div>
     </footer>
   );

@@ -10,9 +10,10 @@ interface DraftValues {
 interface SuccessScreenProps {
   draft: DraftValues;
   onDone: () => void;
+  onNext: () => void;
 }
 
-export function SuccessScreen({ draft, onDone }: SuccessScreenProps) {
+export function SuccessScreen({ draft, onDone, onNext }: SuccessScreenProps) {
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -79,7 +80,7 @@ export function SuccessScreen({ draft, onDone }: SuccessScreenProps) {
         ) : (
           <video
             ref={videoRef}
-            src="https://raw.githubusercontent.com/daniells97/videomarcelo/main/video_seccion_1_completado.mp4"
+            src="/videos/formulario-completado.mp4"
             controls
             autoPlay
             className="w-full aspect-video bg-navy-900"
@@ -108,7 +109,7 @@ export function SuccessScreen({ draft, onDone }: SuccessScreenProps) {
         <Btn kind="outline" onClick={onDone}>Volver al checklist</Btn>
         <Btn
           kind="gold"
-          onClick={() => { window.location.hash = `/loc_HRZ2042/gmail`; }}
+          onClick={onNext}
           iconRight={<IconArrowRight size={16} />}
         >
           Continuar con Gmail
