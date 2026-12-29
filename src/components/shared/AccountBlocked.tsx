@@ -51,6 +51,11 @@ export function AccountBlocked({ estado, mensaje }: AccountBlockedProps) {
               Hablar con soporte
             </Btn>
           )}
+          {estado === 'cuenta_no_encontrada' && (
+            <Btn kind="gold" size="md" as="a" href={window.location.pathname}>
+              Ingresar el ID de mi cuenta
+            </Btn>
+          )}
           <Btn kind="ghost" size="sm" onClick={() => window.location.reload()}>
             {auto ? 'Comprobar ahora' : 'Reintentar'}
           </Btn>

@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App from './App';
-import { AccountBlocked } from './components/shared/AccountBlocked';
+import { IngresarCuenta } from './components/shared/IngresarCuenta';
 import { getLocationId } from './lib/location';
 import './index.css';
 
@@ -24,7 +24,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         </HashRouter>
       </QueryClientProvider>
     ) : (
-      <AccountBlocked estado="cuenta_no_encontrada" mensaje="Este enlace está incompleto. Ábrelo desde el botón de tu cuenta de Marcelo CRM." />
+      <IngresarCuenta />
     )}
   </React.StrictMode>
 );
