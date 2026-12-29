@@ -16,11 +16,11 @@ export default function RedesPage() {
 
   return (
     <DetailLayout step={step}>
-      <div className="grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-7">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-7 min-w-0">
           <h2 className="font-serif text-2xl text-navy-900 mb-1">Cómo conectarlo</h2>
           <p className="text-sm text-ink-500 mb-4">Tiempo estimado: 4 minutos · Necesitas ser administrador de la página.</p>
-          <InstructionsList items={[
+          <InstructionsList guia="redes" items={[
             {
               title: 'Ve a Settings → Integrations en GoHighLevel',
               sub: 'Encontrarás integraciones nativas con Facebook e Instagram en la misma sección que Google.',

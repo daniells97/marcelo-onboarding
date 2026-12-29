@@ -32,7 +32,9 @@ export function DetailActions({ stepKey }: DetailActionsProps) {
     navigateDominio,
     navigateWhatsapp,
     saveError,
+    siguiente,
   } = useMarkDone(stepKey);
+  const textoSiguiente = siguiente ? `Siguiente: ${siguiente.title.replace(/^Conectar /, '')}` : 'Ver mi resumen';
 
   return (
     <>
@@ -42,6 +44,7 @@ export function DetailActions({ stepKey }: DetailActionsProps) {
           email={email}
           onClose={() => setShowGmailModal(false)}
           onNavigateDominio={navigateDominio}
+          textoSiguiente={textoSiguiente}
         />
       )}
 
@@ -54,10 +57,11 @@ export function DetailActions({ stepKey }: DetailActionsProps) {
           facebook={facebook}
           onClose={() => setShowRedesModal(false)}
           onNavigateWhatsapp={navigateWhatsapp}
+          textoSiguiente={textoSiguiente}
         />
       )}
 
-      <div className="mt-10 pt-8 border-t hairline flex flex-wrap items-center justify-between gap-4">
+      <div id="acciones-paso" className="mt-10 pt-8 border-t hairline flex flex-wrap items-center justify-between gap-4 scroll-mt-28">
         <div className="text-xs text-ink-500 max-w-md">
           {supportUrl && (
             <>

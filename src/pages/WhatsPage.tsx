@@ -16,11 +16,11 @@ export default function WhatsPage() {
 
   return (
     <DetailLayout step={step}>
-      <div className="grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-7">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-7 min-w-0">
           <h2 className="font-serif text-2xl text-navy-900 mb-1">Cómo conectarlo</h2>
           <p className="text-sm text-ink-500 mb-4">Tiempo estimado: 10–20 minutos · Requiere verificación Meta Business.</p>
-          <InstructionsList items={[
+          <InstructionsList guia="whatsapp" items={[
             { title: 'Asegúrate de tener una cuenta de WhatsApp Business activa', sub: 'No confundir con WhatsApp personal. Si aún no la tienes, descarga "WhatsApp Business" y regístrala con el número del negocio.' },
             {
               title: 'Ve a Settings → WhatsApp en tu CRM',

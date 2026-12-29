@@ -11,9 +11,10 @@ interface SuccessScreenProps {
   draft: DraftValues;
   onDone: () => void;
   onNext: () => void;
+  siguiente?: string;
 }
 
-export function SuccessScreen({ draft, onDone, onNext }: SuccessScreenProps) {
+export function SuccessScreen({ draft, onDone, onNext, siguiente = 'Conectar Gmail / Calendar' }: SuccessScreenProps) {
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -101,18 +102,18 @@ export function SuccessScreen({ draft, onDone, onNext }: SuccessScreenProps) {
         </span>
         <div className="text-left">
           <div className="text-xs text-ink-500">Siguiente paso sugerido</div>
-          <div className="text-sm font-medium text-navy-900">Conectar Gmail / Calendar</div>
+          <div className="text-sm font-medium text-navy-900">{siguiente}</div>
         </div>
       </div>
 
       <div className="mt-8 flex items-center justify-center gap-3">
-        <Btn kind="outline" onClick={onDone}>Volver al checklist</Btn>
+        <Btn kind="outline" onClick={onDone}>Ver todos los pasos</Btn>
         <Btn
           kind="gold"
           onClick={onNext}
           iconRight={<IconArrowRight size={16} />}
         >
-          Continuar con Gmail
+          Continuar: {siguiente.replace(/^Conectar /, '')}
         </Btn>
       </div>
     </div>

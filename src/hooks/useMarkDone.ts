@@ -5,6 +5,7 @@ import { useOnboardingStore } from '../store/onboardingStore';
 import { useToast } from '../components/ui/Toast';
 import { api } from '../lib/api';
 import { getLocationId, portalPath } from '../lib/location';
+import { siguientePendiente } from '../lib/recorrido';
 import type { StepKey, VerifyCalendarioResponse, VerifyRedesResponse } from '../types/onboarding';
 
 // La API usa "gmail" para el validador de correo/calendario (validador_correo).
@@ -82,8 +83,9 @@ export function useMarkDone(stepKey: StepKey) {
 
       if (!(await sendValidador('si'))) return;
       setStep(stepKey, true);
-      toast({ kind: 'ok', title: 'Paso marcado como completado' });
-      setTimeout(() => navigate(portalPath(loc)), 900);
+      const sig = siguientePendiente(useOnboardingStore.getState().steps, stepKey);
+      toast({ kind: 'ok', title: '¡Paso completado!', desc: sig ? `Te llevamos al siguiente: ${sig.title}.` : 'Completaste todo el onboarding.' });
+      setTimeout(() => navigate(portalPath(loc, sig?.route)), 1100);
     } catch (e) {
       toast({ kind: 'warn', title: 'No pudimos verificar la conexión', desc: (e as Error).message });
     } finally {
@@ -91,13 +93,16 @@ export function useMarkDone(stepKey: StepKey) {
     }
   };
 
-  const navigateDominio = () => { setShowGmailModal(false); navigate(portalPath(loc, 'dominio')); };
-  const navigateWhatsapp = () => { setShowRedesModal(false); navigate(portalPath(loc, 'whatsapp')); };
+  // Los modales de éxito llevan al siguiente paso pendiente del recorrido (antes: rutas fijas).
+  const siguiente = siguientePendiente(steps, stepKey);
+  const irSiguiente = () => { setShowGmailModal(false); setShowRedesModal(false); navigate(portalPath(loc, siguiente?.route)); };
+  const navigateDominio = irSiguiente;
+  const navigateWhatsapp = irSiguiente;
 
   return {
     status, markDone, markUndone, verificando,
     showGmailModal, setShowGmailModal, proveedor,
     showRedesModal, setShowRedesModal, redesData,
-    navigateDominio, navigateWhatsapp, saveError,
+    navigateDominio, navigateWhatsapp, saveError, siguiente,
   };
 }

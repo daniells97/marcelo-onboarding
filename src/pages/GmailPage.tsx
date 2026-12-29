@@ -19,11 +19,11 @@ export default function GmailPage() {
 
   return (
     <DetailLayout step={step}>
-      <div className="grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-7">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-7 min-w-0">
           <h2 className="font-serif text-2xl text-navy-900 mb-1">Conecta tu calendario en 3 pasos</h2>
           <p className="text-sm text-ink-500 mb-4">Tiempo estimado: 3 minutos · No requiere conocimientos técnicos.</p>
-          <InstructionsList items={[
+          <InstructionsList guia="gmail" items={[
             {
               title: 'Haz clic en el botón de abajo para ir directo a la sección de Calendarios en tu CRM',
               extra: (

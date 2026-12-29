@@ -13,8 +13,9 @@ import { StatusIcon } from '../components/ui/StatusIcon';
 import { IconArrowRight, IconSpark } from '../components/ui/icons';
 import type { StepMeta } from '../types/onboarding';
 import { ASSISTANT_ENABLED } from '../lib/location';
+import { siguientePendiente } from '../lib/recorrido';
 
-function StepCard({ meta, status, delay = 0 }: { meta: StepMeta; status: boolean | 'error' | null; delay?: number }) {
+function StepCard({ meta, status, delay = 0, siguiente = false }: { meta: StepMeta; status: boolean | 'error' | null; delay?: number; siguiente?: boolean }) {
   const navigate = useNavigate();
   const { locationId } = useParams<{ locationId: string }>();
   const Icon = meta.icon;
@@ -30,7 +31,7 @@ function StepCard({ meta, status, delay = 0 }: { meta: StepMeta; status: boolean
       onClick={() => navigate(`/${locationId}/${meta.route}`)}
       hover
       style={{ animationDelay: `${delay}ms` }}
-      className={`tarjeta-luz subir w-full text-left p-5 flex items-center gap-5 group rounded-2xl transition-all duration-300 hover:-translate-y-0.5 ${stateClasses}`}
+      className={`tarjeta-luz subir w-full text-left p-5 flex items-center gap-5 group rounded-2xl transition-all duration-300 hover:-translate-y-0.5 ${stateClasses} ${siguiente ? '!border-gold-300/70 shadow-[0_0_0_1px_rgba(227,192,106,0.35),0_20px_50px_-24px_rgba(227,192,106,0.55)]' : ''}`}
     >
       <div className="flex items-center gap-4 flex-1 min-w-0">
         <div className="flex flex-col items-center gap-2 flex-shrink-0">
@@ -45,6 +46,7 @@ function StepCard({ meta, status, delay = 0 }: { meta: StepMeta; status: boolean
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-medium text-[15px] text-navy-900">{meta.title}</span>
             <Badge tone={statusTone} size="sm">{statusLabel}</Badge>
+            {siguiente && <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-300 text-navy-900 text-[10px] font-semibold uppercase tracking-[0.1em] px-2 py-0.5"><span className="w-1.5 h-1.5 rounded-full bg-navy-900 animate-pulse" />Sigue aquí</span>}
           </div>
           <div className="text-sm text-ink-500 mt-0.5 truncate">{meta.desc}</div>
         </div>
@@ -80,9 +82,8 @@ export default function HomePage() {
 
   const allRequiredDone = requiredKeys.every(k => state.steps[k] === true);
 
-  const nextPending = useMemo(() => {
-    return Object.values(STEPS_META).find(m => m.required && state.steps[m.key] !== true);
-  }, [state.steps]);
+  // Siguiente paso del recorrido guiado (incluye el opcional al final).
+  const nextPending = useMemo(() => siguientePendiente(state.steps), [state.steps]);
 
   return (
     <div>
@@ -109,10 +110,10 @@ export default function HomePage() {
               onClick={() => navigate(`/${locationId}/${nextPending.route}`)}
               iconRight={<IconArrowRight size={16} />}
             >
-              Ver siguiente paso pendiente
+              {done === 0 ? 'Comenzar recorrido guiado' : `Continuar: ${nextPending.title.replace(/^Conectar /, '')}`}
             </Btn>
           )}
-          {!nextPending && <Badge tone="ok" size="md">Todos los requeridos completos</Badge>}
+          {!nextPending && <Badge tone="ok" size="md">¡Onboarding completo!</Badge>}
         </div>
 
         {loading ? <SkeletonChecklist /> : (
@@ -130,7 +131,7 @@ export default function HomePage() {
                 </div>
                 <div className="lg:col-span-9 space-y-3 min-w-0">
                   {items.map(meta => (
-                    <StepCard key={meta.key} meta={meta} delay={80 + meta.idx * 90} status={state.steps[meta.key] as boolean | 'error' | null} />
+                    <StepCard key={meta.key} meta={meta} delay={80 + meta.idx * 90} siguiente={nextPending?.key === meta.key} status={state.steps[meta.key] as boolean | 'error' | null} />
                   ))}
                 </div>
               </section>

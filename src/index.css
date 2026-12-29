@@ -101,11 +101,11 @@ input:disabled, textarea:disabled { background: transparent; color: #D9D3C2; cur
    Los componentes se escribieron para fondo claro: aquí se traducen sus
    colores a superficies de vidrio sobre el fondo interactivo.
    ════════════════════════════════════════════════════════════════════ */
-.tema-oscuro { --vidrio: rgba(16,28,50,.62); --texto: #FBFAF7; --texto-2: #D9D3C2; --texto-3: rgba(217,211,194,.68); --linea: rgba(255,255,255,.09); }
+.tema-oscuro { --vidrio: rgba(14,25,45,.84); --texto: #FBFAF7; --texto-2: #E8E3D6; --texto-3: #C4BDAD; --linea: rgba(255,255,255,.09); }
 
 /* Superficies */
 .tema-oscuro .bg-white { background-color: var(--vidrio); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-.tema-oscuro .bg-paper-50, .tema-oscuro .bg-paper-50\/50, .tema-oscuro .bg-paper-50\/85 { background-color: rgba(255,255,255,.035); }
+.tema-oscuro .bg-paper-50, .tema-oscuro .bg-paper-50\/50, .tema-oscuro .bg-paper-50\/85 { background-color: rgba(14,25,45,.7); }
 .tema-oscuro .bg-paper-100 { background-color: rgba(255,255,255,.06); }
 .tema-oscuro .bg-paper-200, .tema-oscuro .bg-paper-300\/40 { background-color: rgba(255,255,255,.1); }
 .tema-oscuro .bg-gold-100, .tema-oscuro .group:hover .group-hover\:bg-gold-100, .tema-oscuro .group:hover .group-hover\:bg-gold-200 { background-color: rgba(227,192,106,.18); color: #E3C06A; }
@@ -113,8 +113,8 @@ input:disabled, textarea:disabled { background: transparent; color: #D9D3C2; cur
 .tema-oscuro .group:hover .group-hover\:bg-paper-200 { background-color: rgba(255,255,255,.12); }
 .tema-oscuro .hover\:bg-paper-50:hover, .tema-oscuro .hover\:bg-paper-100:hover { background-color: rgba(255,255,255,.07); }
 .tema-oscuro .bg-navy-900 { background-color: rgba(8,15,28,.55); }
-.tema-oscuro .bg-okbg, .tema-oscuro .bg-okbg\/20 { background-color: rgba(31,122,90,.16); }
-.tema-oscuro .bg-warnbg { background-color: rgba(184,92,30,.16); }
+.tema-oscuro .bg-okbg, .tema-oscuro .bg-okbg\/20 { background-color: rgba(13,46,40,.85); }
+.tema-oscuro .bg-warnbg { background-color: rgba(52,30,20,.85); }
 
 /* Estados "seleccionado" (opciones, pasos del asistente): dorado en vez de azul */
 .tema-oscuro .bg-navy-900.border-navy-900 { background-color: rgba(227,192,106,.16); border-color: #E3C06A; color: #FBFAF7; }
@@ -124,10 +124,11 @@ input:disabled, textarea:disabled { background: transparent; color: #D9D3C2; cur
 .tema-oscuro .text-navy-900, .tema-oscuro .text-ink-900, .tema-oscuro .text-navy-700 { color: var(--texto); }
 .tema-oscuro .text-ink-700 { color: var(--texto-2); }
 .tema-oscuro .text-ink-500 { color: var(--texto-3); }
-.tema-oscuro .text-ink-400, .tema-oscuro .text-ink-400\/90 { color: rgba(217,211,194,.5); }
+.tema-oscuro .text-ink-400, .tema-oscuro .text-ink-400\/90 { color: #A59E8E; }
 .tema-oscuro .text-gold-500, .tema-oscuro .text-gold-600 { color: #E3C06A; }
 .tema-oscuro .text-ok { color: #6FD6A8; }
-.tema-oscuro .text-warn { color: #F4A66E; }
+.tema-oscuro .text-warn { color: #F7B583; }
+.tema-oscuro .text-warn\/80 { color: #F3CBAA; }
 .tema-oscuro .text-emerald-700 { color: #6FD6A8; }
 .tema-oscuro .hover\:text-navy-900:hover, .tema-oscuro .group:hover .group-hover\:text-navy-900 { color: #E3C06A; }
 .tema-oscuro .placeholder\:text-ink-400::placeholder { color: rgba(217,211,194,.4); }

@@ -7,9 +7,10 @@ interface GmailSuccessModalProps {
   email: string;
   onClose: () => void;
   onNavigateDominio: () => void;
+  textoSiguiente?: string;
 }
 
-export function GmailSuccessModal({ proveedor, email, onClose, onNavigateDominio }: GmailSuccessModalProps) {
+export function GmailSuccessModal({ proveedor, email, onClose, onNavigateDominio, textoSiguiente = 'Continuar' }: GmailSuccessModalProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -90,7 +91,7 @@ export function GmailSuccessModal({ proveedor, email, onClose, onNavigateDominio
               onClick={onNavigateDominio}
               iconRight={<IconArrowRight size={16} />}
             >
-              Conectar mi dominio
+              {textoSiguiente}
             </Btn>
           </div>
         </div>

@@ -10,6 +10,7 @@ import { fireConfetti } from '../lib/confetti';
 import { api } from '../lib/api';
 import { getLocationId, portalPath } from '../lib/location';
 import type { OnboardingSaveResponse } from '../types/onboarding';
+import { siguientePendiente } from '../lib/recorrido';
 import { DetailLayout } from '../components/layout/DetailLayout';
 import { WizardProgress } from '../components/wizard/WizardProgress';
 import { StepHeader } from '../components/wizard/StepHeader';
@@ -295,7 +296,7 @@ export default function FormularioPage() {
   const calId      = otro.cal_nombre ? '__otro' : (CAL_PRESETS.includes(draft.cal_nombre) ? draft.cal_nombre : '');
 
   return (
-    <DetailLayout step={step}>
+    <DetailLayout step={step} navegacion={false}>
       {!confirmed ? (
         <>
           <div ref={topRef} className="scroll-mt-24" />
@@ -586,7 +587,7 @@ export default function FormularioPage() {
           )}
         </>
       ) : (
-        <SuccessScreen draft={draft} onDone={() => navigate(portalPath(loc))} onNext={() => navigate(portalPath(loc, 'gmail'))} />
+        <SuccessScreen draft={draft} onDone={() => navigate(portalPath(loc))} onNext={() => navigate(portalPath(loc, (siguientePendiente(useOnboardingStore.getState().steps, 'form') ?? STEPS_META.gmail).route))} siguiente={(siguientePendiente(useOnboardingStore.getState().steps, 'form') ?? STEPS_META.gmail).title} />
       )}
     </DetailLayout>
   );

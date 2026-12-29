@@ -5,13 +5,17 @@ import { SiteFooter } from './SiteFooter';
 import { IconArrowLeft, IconCheck, IconAlert } from '../ui/icons';
 import { Badge } from '../ui/Badge';
 import type { StepMeta } from '../../types/onboarding';
+import { BarraRecorrido } from '../guia/BarraRecorrido';
+import { NavegacionGuiada } from '../guia/NavegacionGuiada';
 
 interface DetailLayoutProps {
   step: StepMeta;
   children: React.ReactNode;
+  /** Barra inferior de navegación guiada (el formulario tiene la suya propia). */
+  navegacion?: boolean;
 }
 
-export function DetailLayout({ step, children }: DetailLayoutProps) {
+export function DetailLayout({ step, children, navegacion = true }: DetailLayoutProps) {
   const navigate = useNavigate();
   const { locationId } = useParams<{ locationId: string }>();
   const form = useOnboardingStore(s => s.form);
@@ -24,7 +28,7 @@ export function DetailLayout({ step, children }: DetailLayoutProps) {
   const completed = status === true;
 
   return (
-    <div>
+    <div className={navegacion ? 'pb-24' : ''}>
       {/* compact navy header */}
       <header className="text-paper-50 relative">
         <div className="max-w-5xl mx-auto px-6 lg:px-10 relative">
@@ -48,7 +52,7 @@ export function DetailLayout({ step, children }: DetailLayoutProps) {
               onClick={() => navigate(`/${locId}`)}
               className="inline-flex items-center gap-1.5 text-xs text-paper-300 hover:text-gold-300 mb-5 transition-colors"
             >
-              <IconArrowLeft size={14} /> Volver al checklist
+              <IconArrowLeft size={14} /> Ver todos los pasos
             </button>
             <div className="flex items-start gap-5">
               <div className="w-14 h-14 rounded-2xl bg-gold-300/10 border border-gold-300/30 grid place-items-center text-gold-300 flex-shrink-0 shadow-[0_0_40px_-10px_rgba(227,192,106,0.6)]">
@@ -64,6 +68,7 @@ export function DetailLayout({ step, children }: DetailLayoutProps) {
         </div>
       </header>
       <main className="max-w-5xl mx-auto px-6 lg:px-10 py-10 lg:py-14 subir">
+        <BarraRecorrido actual={step.key} loc={locId} />
         {/* status banner */}
         <div className={`mb-10 rounded-2xl border p-5 backdrop-blur-md flex flex-wrap items-center gap-4 ${completed ? 'bg-okbg border-ok/20' : 'bg-warnbg border-warn/20'}`}>
           <div className={`w-10 h-10 rounded-full grid place-items-center ${completed ? 'bg-ok text-white' : 'bg-warn text-white'}`}>
@@ -83,6 +88,7 @@ export function DetailLayout({ step, children }: DetailLayoutProps) {
         {children}
       </main>
       <SiteFooter />
+      {navegacion && <NavegacionGuiada actual={step.key} loc={locId} />}
     </div>
   );
 }

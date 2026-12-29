@@ -187,10 +187,10 @@ export default function DominioPage() {
       <DetailLayout step={step}>
         <PathCrumb label="Comprar en Marcelo CRM" />
         <div className="slide-in-right grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <h2 className="font-serif text-2xl text-navy-900 mb-1">Compra tu dominio desde el CRM</h2>
             <p className="text-sm text-ink-500 mb-6">Tiempo estimado: 5–10 minutos · Sin manejo de DNS — solo unos clics dentro del CRM.</p>
-            <InstructionsList items={[
+            <InstructionsList guia="dominio-comprar" items={[
               {
                 title: 'Busca tu dominio y cómpralo',
                 sub: 'Escribe el nombre de tu empresa o marca en el buscador y haz clic en "Buy" junto a la opción que te guste. Toma alrededor de 1 minuto.',
@@ -297,10 +297,10 @@ export default function DominioPage() {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-7 min-w-0">
             <h3 className="text-lg font-semibold text-navy-900 mb-5">Instrucciones para {currentProv.label}</h3>
-            <InstructionsList items={PROVIDER_STEPS[provider]} />
+            <InstructionsList key={provider} guia={`dominio-${provider}`} items={PROVIDER_STEPS[provider]} />
             <div className="mt-5 rounded-lg bg-warnbg border border-warn/25 p-4 flex gap-2.5">
               <IconAlert size={16} className="text-warn mt-0.5 flex-shrink-0" />
               <p className="text-xs text-warn leading-relaxed">

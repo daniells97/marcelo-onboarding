@@ -11,6 +11,7 @@ interface RedesSuccessModalProps {
   facebook: string;
   onClose: () => void;
   onNavigateWhatsapp: () => void;
+  textoSiguiente?: string;
 }
 
 function IGIcon() {
@@ -51,6 +52,7 @@ export function RedesSuccessModal({
   facebook,
   onClose,
   onNavigateWhatsapp,
+  textoSiguiente = 'Continuar',
 }: RedesSuccessModalProps) {
   const isInstagram = red.toLowerCase() === 'instagram';
   const redNombre = isInstagram ? 'Instagram' : 'Facebook';
@@ -186,7 +188,7 @@ export function RedesSuccessModal({
           {/* Buttons */}
           <div style={{ display: 'flex', gap: 8 }}>
             <Btn kind="outline" onClick={onNavigateWhatsapp}>
-              Continuar
+              {textoSiguiente}
             </Btn>
             <Btn
               kind="gold"
