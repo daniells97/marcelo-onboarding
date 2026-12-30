@@ -31,14 +31,14 @@ function MockConfiguracion() {
     <div className="rounded-xl border border-white/10 bg-navy-950/70 overflow-hidden text-[11px]">
       <div className="flex">
         <div className="w-24 sm:w-28 border-r border-white/10 p-2 space-y-1.5 text-paper-300/60">
-          {['Panel', 'Contactos', 'Calendarios', 'Automatización'].map((x) => <div key={x} className="truncate px-1.5 py-1">{x}</div>)}
+          {['Panel', 'Contactos', 'Calendarios', 'Automatización'].map((x) => <div key={x} className="truncate px-1.5 py-1 text-paper-300/80">{x}</div>)}
           <motion.div className="rounded-md bg-gold-400/15 text-gold-200 px-1.5 py-1 font-medium" animate={{ opacity: [0.6, 1, 0.6] }} transition={{ duration: 2, repeat: Infinity }}>
             ⚙ Configuración
           </motion.div>
         </div>
         <div className="flex-1 p-3 min-w-0">
           <div className="text-paper-50 font-medium mb-2">Perfil de la empresa</div>
-          <div className="text-paper-300/50 mb-1">Nombre de la empresa</div>
+          <div className="text-paper-300/80 mb-1">Nombre de la empresa</div>
           <div className="h-6 rounded bg-white/5 mb-2.5" />
           <div className="text-gold-200 mb-1 font-medium">ID de ubicación</div>
           <div className="relative flex items-center gap-2 rounded border border-gold-300/60 bg-gold-300/10 px-2 h-7 font-mono text-paper-50">
@@ -69,7 +69,7 @@ function MockEnlace() {
           /dashboard
         </span>
       </div>
-      <p className="mt-2 text-[11px] text-paper-300/60">Puedes pegar el enlace completo: tomamos el ID solos.</p>
+      <p className="mt-2 text-[11px] text-paper-300/60">Puedes pegar el enlace completo: nosotros sacamos el ID.</p>
     </div>
   );
 }
@@ -179,7 +179,7 @@ export function IngresarCuenta() {
               </AnimatePresence>
             </div>
             <motion.button type="submit" disabled={cargando || !valor.trim()} whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.98 }}
-              className={`mt-2 w-full h-14 rounded-xl bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 text-navy-900 font-semibold flex items-center justify-center gap-2 shadow-[0_12px_30px_-10px_rgba(227,192,106,0.6)] disabled:opacity-50 disabled:cursor-not-allowed ${detectado && !cargando ? 'brillo' : ''}`}>
+              className={`mt-2 w-full h-14 rounded-xl bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 text-navy-900 font-semibold flex items-center justify-center gap-2 shadow-[0_12px_30px_-10px_rgba(227,192,106,0.6)] disabled:opacity-70 disabled:cursor-not-allowed ${detectado && !cargando ? 'brillo' : ''}`}>
               {cargando ? (
                 <><motion.span className="h-4 w-4 rounded-full border-2 border-navy-900/30 border-t-navy-900" animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }} /> Comprobando tu cuenta…</>
               ) : (<>Continuar <IconArrowRight size={17} /></>)}
