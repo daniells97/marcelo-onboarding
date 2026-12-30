@@ -133,8 +133,8 @@ input:disabled, textarea:disabled { background: transparent; color: #D9D3C2; cur
 .tema-oscuro .hover\:text-navy-900:hover, .tema-oscuro .group:hover .group-hover\:text-navy-900 { color: #E3C06A; }
 .tema-oscuro .placeholder\:text-ink-400::placeholder { color: rgba(217,211,194,.4); }
 /* Texto oscuro sobre dorado se mantiene oscuro */
-.tema-oscuro :is(.bg-gold-400, .bg-gold-300, .bg-gold-200).text-navy-900,
-.tema-oscuro :is(.bg-gold-400, .bg-gold-300) .text-navy-900 { color: #0F1A2E; }
+.tema-oscuro :is(.bg-gold-400, .bg-gold-300, .bg-gold-200, .from-gold-400).text-navy-900,
+.tema-oscuro :is(.bg-gold-400, .bg-gold-300, .from-gold-400) .text-navy-900 { color: #0F1A2E; }
 
 /* Bordes y sombras */
 .tema-oscuro .hairline { border-color: var(--linea); }
